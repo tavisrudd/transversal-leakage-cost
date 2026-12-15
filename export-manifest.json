@@ -1,0 +1,139 @@
+{
+  "content_sha256": "26c6b4bb5ea168b0fab7d591c48c826c1c0237295157a6d1770a095550dd9b8e",
+  "excluded_path_count": 0,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 1409,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "d9f2498fe78002c132c0296f256fe20a614a7c3aacdf74369450e1898e795e0e",
+      "source_blob": "3dc501cb72a90eec758f819645368548bbe7f0f4"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 784,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "17cd15d4597cc865d4955f24d4833d58577afb200fb3c7c733ff0f6743ac7d3e",
+      "source_blob": "3b7939661beccc01b33ed45999ce66a49483c1a0"
+    },
+    {
+      "bytes": 510,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "84a787d38c7580be6eb47dde9dc23266473254372ca8c2debc4f6cd186a4a91f",
+      "source_blob": null
+    },
+    {
+      "bytes": 3269,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "b81d9a1b164fbf4224e9d12962ccb5b128c6f4be48129c83ac6ef7b2a4a1bb6c",
+      "source_blob": "c9327b70b16838d18374d0763a528a1263c183a0"
+    },
+    {
+      "bytes": 6991,
+      "mode": "100644",
+      "path": "cost.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "f49f656499d2c85d840f23e3975be44b0bc5f93fdb14f7ff2cff886a31128923",
+      "source_blob": "9f9baa1638dbea80626d66865235cee67954e5ba"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "disclosure.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "e22389ddb5f2e7b49c015686256860c1feaaea3248ef974eae0fa9bc87afdaf2",
+      "source_blob": "87846308856d7fe1d57cc1c5decb50f33e04d16b"
+    },
+    {
+      "bytes": 567,
+      "mode": "100644",
+      "path": "flake.lock",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
+      "source_blob": "c06115a1e8e270fb2772ce0ef216d75ab95e492f"
+    },
+    {
+      "bytes": 2629,
+      "mode": "100644",
+      "path": "flake.nix",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "8c6e68012ee70585c3df5d4fdf7bd4dd3565c89ff019158545026ff230cd6cff",
+      "source_blob": "d714db96732ee20b4e8d7687b70c871458326634"
+    },
+    {
+      "bytes": 11239,
+      "mode": "100644",
+      "path": "laws.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "3bd9cdfabac4b47b1eceaa42067738052dd7abcea4ed67caf4f16cd57c5f0e49",
+      "source_blob": "e5e1ddc56e3aa7b5d2175f7432d03e5c483fb8a4"
+    },
+    {
+      "bytes": 282332,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "a6ce2628e135f81c94d0725f2082b0496a4f7e5adf8b252dec690a84c7a16c7d",
+      "source_blob": "c220ba99fb0db7884b04bcef3a84f9d457d6dfbc"
+    },
+    {
+      "bytes": 6171,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4448b34e6a14b48db7b594bc4485a270ea6a7ae487d0dcbd468f82f18a63c229",
+      "source_blob": "329145bbb1e62583f2e9bf0fbe9625f4dea5ff2c"
+    },
+    {
+      "bytes": 1930,
+      "mode": "100644",
+      "path": "references.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4accb7e47b7729bac6e0d88b9b11f33c1c7790b96a4565d320514e870abbd593",
+      "source_blob": "69490062719ef1d33332ff1dd27b567e5252be26"
+    }
+  ],
+  "github": "tavisrudd/transversal-leakage-cost",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "transversal-leakage-cost",
+  "schema_version": 1
+}

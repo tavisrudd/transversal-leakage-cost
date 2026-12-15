@@ -1,0 +1,252 @@
+\section{Which energy distributions can a code realize?}\label{sec:laws}
+
+Put \(N=\lfloor 2L/\pi\rfloor\) and \(r=d-1\). Consider probability
+laws \(\mu_0,\mu_1\) on \(0,\ldots,N\), the first on even integers
+and the second on odd integers, satisfying
+\begin{equation}\label{eq:match}
+       \sum_j\mu_0(j)p(j)=\sum_j\mu_1(j)p(j)
+                       \qquad(\deg p\le r).
+\end{equation}
+We call these laws compatible. Write
+\(f_b(t)=\sum_j\mu_b(j)e^{-i\pi jt}\).
+
+\begin{theorem}[Realization]\label{thm:laws}
+Up to a common energy shift and exchange of logical basis vectors,
+the possible compressed evolutions \(V^*e^{-itH}V\) are exactly
+\(\operatorname{diag}(f_0(t),f_1(t))\) for compatible laws. In~particular
+\begin{equation}\label{eq:collision}
+            P=\max_{b=0,1}\Big(1-\sum_j\mu_b(j)^2\Big).
+\end{equation}
+Every compatible pair can be realized on
+\(N+O(d\log(\mathrm e N/d))\) qubits with only \(N\) active,
+at distance exactly \(d\).
+\end{theorem}
+
+\begin{proof}
+The two logical basis states have opposite endpoint phases. The
+spectral theorem puts their occupied energies in two disjoint
+residue classes modulo \(2\pi\), separated by \(\pi\).
+Subtract the smallest occupied energy and label its sector zero.
+In units of \(\pi\) we now have precisely the parity restrictions,
+and no charge exceeds \(N\). Disjoint spectra give zero off-diagonal
+entries for every function of \(H\). Each power of the shifted
+generator of degree at most \(r\) is a sum of terms on at most
+\(r\) sites. Detection gives~\eqref{eq:match}.
+
+For any input the leakage is a convex combination of the two sector
+leakages \(1-|f_b(t)|^2\) with weights independent of time.
+Within a sector any two different frequencies differ by a nonzero
+multiple of \(2\pi\). Integration therefore gives~\eqref{eq:collision}.
+
+\paragraph{From charge moments to local marginals.}
+Conversely, assume~\eqref{eq:match}. Necessarily \(N\ge d\),
+since otherwise polynomials of degree at most \(r\) could isolate
+each node. We realize charge \(j\) as Hamming weight on \(N\) bits.
+Under the uniform distribution on weight-\(j\) strings, the expected
+product of any \(k\le r\) distinct bits is
+\[
+            \frac{\binom jk}{\binom Nk}.
+\]
+As a function of \(j\) this has degree \(k\). Hence mixing the
+slices with either law gives the same marginals on every set of
+at most \(r\) bits, by inclusion and exclusion.
+
+We need few strings in each slice. Map a string to the list of its
+squarefree monomials of degrees \(0,\ldots,r\). There are
+\(D=\sum_{k=0}^r\binom Nk\) coordinates and the first is one.
+By Carathéodory's theorem the uniform average on each slice is
+a convex combination of at most \(D\) such vectors from that
+slice. Use the corresponding distribution on each slice instead.
+The resulting string laws \(q_0,q_1\) keep every charge probability
+and all the required marginals.
+
+\paragraph{Removing off-diagonal errors.}
+Append \(d\) idle bits \(y\) to the data string \(z\).
+In sector \(b\) choose \(y\) independently of \(z\), uniformly
+among strings of parity \(b\). Every proper subset of these bits
+is uniform in both sectors. The enlarged data laws thus still
+agree on all marginals of fewer than \(d\) bits.
+
+Take different orthonormal labels \(\ket{F_{z,y}}\) in a common
+auxiliary code of distance at least \(d\). With \(|y|\) denoting
+Hamming weight, set
+\[
+ V\ket b=\sum_{\substack{z:q_b(z)>0\\ |y|\equiv b\ (2)}}
+         \sqrt{\frac{q_b(z)}{2^{d-1}}}\,
+          \ket{z,y}\ket{F_{z,y}},
+ \qquad H=\pi\sum_{i=1}^N(\ket1\!\langle1\rvert)_i .
+\]
+The projectors act on the original \(N\) data bits alone. The
+physical half width is \(\pi N/2\), and the compressed evolution
+has the desired entries.
+
+Expand each error on fewer than \(d\) sites into products of
+operators on the enlarged data and the labels, on that same
+support. Auxiliary detection makes the label matrix elements
+scalar times \(\delta_{z,z'}\delta_{y,y'}\). Thus the logical
+off-diagonal entries vanish. The diagonal entries agree because
+the diagonal of the data operator depends only on the bits in its
+support. Conversely the product of the \(d\) Pauli \(Z\)'s on the
+idle parity bits realizes logical \(Z\), witnessing exact distance.
+
+\paragraph{Space for the labels.}
+There are at most \(2^{d-1}(N+1)D\) labels since the parity of
+\(z\) determines the sector. Take
+\(a=d-1+\lceil\log_2((N+1)D)\rceil\) and \(s=8(a+d)\).
+A uniformly random isotropic subspace of dimension \(s-a\) in
+the binary symplectic space of dimension \(2s\) defines a stabilizer
+code encoding \(a\) qubits, by choosing commuting lifts of a basis.
+By symplectic transitivity a fixed nonzero Pauli vector belongs to
+its orthogonal complement with probability
+\[
+            \frac{2^{s+a}-1}{2^{2s}-1}<2^{a-s}.
+\]
+There are at most \((3\mathrm e s/d)^d\) nonzero Pauli vectors of
+weight below \(d\), by the binomial sum bound. Their expected count
+in the complement is below one. Indeed \(a/s\le1/8\), and for
+\(0<x=d/s\le1/8\) we have
+\(x\log_2(3\mathrm e/x)\le\log_2(24\mathrm e)/8<7/8\).
+This proves existence. Finally \(D\le(\mathrm e N/r)^r\) gives
+the claimed length.
+\end{proof}
+
+\subsection{First feasibility and the peak}
+The signed masses
+\[
+               2^{1-d}(-1)^j\binom dj,\qquad 0\le j\le d,
+\]
+annihilate degrees below \(d\) by finite differences and have
+nonzero \(d\)th moment. Their two parts give compatible laws for
+every \(N\ge d\), proving the threshold. For \(N=d\) the moment
+matrix has nullity one, so normalization forces this pair.
+Consequently in the first feasible interval
+\[
+ P=1-\frac{\binom{2d}d-D_d}{2^{2d-1}},\qquad
+ D_d=\begin{cases}\binom d{d/2}&d\text{ even},\\0&d\text{ odd}.\end{cases}
+\]
+Indeed the sum and difference of the parity sums of squared
+binomial coefficients are the middle coefficients of
+\((1+x)^{2d}\) and \((1-x^2)^d\), and the smaller parity sum
+controls \(P\).
+
+The compatible pairs form a compact set. Hence the minimum mean
+is attained, even at exact distance by Theorem~\ref{thm:laws}.
+
+The same holds for the minimum peak leakage
+\(P_{\max}=\max_{\norm{x}=1,\,0\le t\le1}p_x(t)\), since the
+functions \(f_b\) depend uniformly continuously on the laws.
+For each pair
+\[
+                         P\le P_{\max}\le 2P .
+\]
+For the upper bound expand \(1-|f_b(t)|^2\) as the sum of
+\(\mu_b(i)\mu_b(j)(1-\cos(\pi(i-j)t))\) over \(i\ne j\).
+At \(N=d\) the two functions, up to a common phase, are
+\(\cos^d y\pm i^d\sin^d y\), where \(y=\pi t/2\).
+At \(y=\pi/4\) one vanishes for even \(d\). For odd \(d\)
+both squared moduli have minimum \(2^{1-d}\) there.
+
+\subsection{Exact costs at distances two and three}
+
+Increasing the spectral budget by one charge need not buy any
+improvement. The width of the resulting steps depends on the
+number of moments being matched.
+
+\begin{proposition}\label{prop:small}
+For \(d=2,3\) and \(N\ge d\), put
+\[
+            M=2^{d-1}\left\lfloor\frac{N+1}{2^{d-1}}\right\rfloor.
+\]
+Then \(A_d(L)=2(M-1)/M^2\).
+\end{proposition}
+\begin{proof}
+At distance two with even \(N\), put odd mass one at \(1\), and even masses
+\(1-1/M,1/M\) at \(0,M\). For odd \(N\), put
+masses \(1-1/M,1/M\) at \(1,N\) in the odd law and at \(2,0\)
+in the even law. In either case the means agree and the cost
+is as claimed.
+
+At distance three use charges through \(M-1\). Put masses
+\(1-1/M,1/M\) at \(M/2-1,M-1\) in the odd law and reflect
+in the midpoint of the grid \(0,\ldots,M-1\) for the even law.
+The common mean is \((M-1)/2\). Reflection about the mean gives
+equal second moments, so these laws attain the stated cost.
+
+For the lower bound choose a heaviest charge in each law and order
+them as \(i<j\). Let \(e\) be the larger tail mass. Write \(a\)
+for the smallest node of the parity of \(j\), \(b\) for the largest
+of the parity of \(i\), and \(W=b-a\). Removing mass \(1-e\)
+from both chosen atoms and using~\eqref{eq:match} gives
+\begin{equation}\label{eq:tail}
+ (1-e)(p(j)-p(i))\le e\left(
+ \max_{x\equiv i\ (2)}p(x)-\min_{x\equiv j\ (2)}p(x)\right)
+\end{equation}
+on the charge grid. The linear test gives
+\(e\ge(j-i)/(W+j-i)\). This is at least \(1/M\) if
+\(W\le M-1\), which always holds at distance two.
+
+At distance three, \(W\) is odd and \(W\le N\le M+2\).
+Thus the remaining case is \(W=M+1\), and we need only consider
+\(j=i+1\), since a gap of at least three suffices in the linear
+test. Now \(D=i+j-a-b\equiv2\pmod4\) because \(i-a\) is odd
+and \(M\) is divisible by four. In particular \(|D|\ge2\).
+A quadratic correction can keep the values at \(a,b\) fixed while
+increasing the difference across the adjacent charges. With \(y=x-a\) take
+\[
+            p(x)=y+\operatorname{sgn}(D)\frac{y(y-W)}{W-2}.
+\]
+This polynomial is nondecreasing in steps of two from \(y=0\)
+to \(W-1\) on the even grid and from \(1\) to \(W\) on the odd
+grid. Indeed the successive differences are
+\(2(1+\operatorname{sgn}(D)(2y+2-W)/(W-2))\).
+A possible odd node at \(-1\) has value at most \(W\), and a
+possible even node at \(W+1\) has value at least zero since \(W\ge5\).
+The right side of~\eqref{eq:tail} is therefore \(eW\), whereas
+\(p(j)-p(i)=1+|D|/(W-2)\ge W/(W-2)\). This gives
+\(e\ge1/(W-1)=1/M\).
+
+The law with tail \(e\) has collision probability at most both
+\(1-e\) and \((1-e)^2+e^2\). Thus
+\(P\ge\max\{e,2e(1-e)\}\). Use the first term if \(e>1/2\)
+and monotonicity of the second otherwise.
+\end{proof}
+
+\begin{corollary}\label{cor:shape}
+At distance three every minimizing pair is the reflected pair in the
+proof of Proposition~\ref{prop:small}, up to translation and exchange
+of sectors.
+\end{corollary}
+\begin{proof}
+Equality forces \(e=1/M\) and \(j-i=1\), since the linear test is
+strict for gaps of at least three. If \(W\le M-1\), equality in
+that test requires \(W=M-1\) and puts the two residual masses at
+\(b,a\) respectively. Matching second moments gives \(i+j=a+b\).
+
+Otherwise \(W=M+1\). Equality in the quadratic test requires
+\(|D|=2\). Reflect about \((a+b)/2\) and exchange the ordered laws
+if necessary so \(D=2\). The test in the \(y\) coordinate is
+\(y(y-2)/(W-2)\). Its maximum on the odd nodes occurs only at
+\(W\), and its minimum on the even nodes only at \(0,2\).
+Thus the first residual mass sits at \(W\). Mean matching forces
+the second residual mass to have mean \(W-(M-1)=2\), so it sits
+at \(2\). Again the outer atoms are \(M-1\) apart and the adjacent
+inner atoms are centred between them.
+\end{proof}
+
+At distance two with even \(N\ge4\), reflection gives a second
+minimizer. The even support stays \(\{0,N\}\) while the odd atom
+moves from \(1\) to \(N-1\), impossible by translation and sector
+exchange alone.
+
+For \(n=2^k-1\), \(k\ge3\), the Reed--Muller example of Liu
+and Zhou \cite[(28)--(29)]{lz} gives the distance-three laws above
+with \(N=n\). Indeed the weights of logical zero are \(0\) and
+\((n+1)/2\) with probabilities \(1/(n+1)\) and \(n/(n+1)\).
+Complementing gives logical one. Thus taking \(\pi\) times the
+weight operator in that example is optimal for the mean leakage
+defined here at \(L=\pi n/2\).
+
+As a check, \(\kappa_2=1\). The linear test gives the lower bound,
+and the derivative of a quadratic at zero is half the difference
+of its endpoint values. Thus the finite formula at distance three
+agrees with the leading term in Theorem~\ref{thm:mean}.
