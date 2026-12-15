@@ -1,5 +1,5 @@
 {
-  "content_sha256": "b46d5f25e829fd02443b4ceecb4fe8ca2d3aff287612b76a39b6db751590e830",
+  "content_sha256": "44ce4464ec78847b734a06f1e821084afd15aced934ac0eea444bbf88310375e",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -31,30 +31,30 @@
       "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
     },
     {
-      "bytes": 784,
+      "bytes": 1816,
       "mode": "100644",
       "path": "Makefile",
       "rewrites": [],
       "role": "support",
-      "sha256": "17cd15d4597cc865d4955f24d4833d58577afb200fb3c7c733ff0f6743ac7d3e",
-      "source_blob": "3b7939661beccc01b33ed45999ce66a49483c1a0"
+      "sha256": "58f41d068546a047c847e0f4d79632373448a52fd048ea60b52a5da907ed9798",
+      "source_blob": "5e822256dbb0355bfa28ae3d296a5f305a152bf4"
     },
     {
       "bytes": 510,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "cd3dbaa94db2b90522341b596125dcb545a6b41b786d36553018747911130098",
+      "sha256": "7c2af1eb7b55be10dcf1d74fe8350bf90866c5aed5c68de0b1ddca43cb2aad7b",
       "source_blob": null
     },
     {
-      "bytes": 4106,
+      "bytes": 7839,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "8e655ac989169e444742e0098ab3b5f64f9c0d0c20244b091e3e50739b7cd3ba",
-      "source_blob": "edeef44d46dddd0f3dfec1dc2b36fb801ef717bc"
+      "sha256": "95df18873d969358bc3181ecaad3265b9e0f37f2101ee18d12383c3f9e596cce",
+      "source_blob": "1886ad353b8fba12a49167ebcd316864b758dd1a"
     },
     {
       "bytes": 8700,
@@ -172,6 +172,87 @@
       "role": "manuscript-source",
       "sha256": "12c9ba6add58db9107091f5db8f222c20511985eb5d22a52b8c53d1619a4c848",
       "source_blob": "c066cdab8ebbfed611c87730506ba404ac4c3fcb"
+    },
+    {
+      "bytes": 707533,
+      "mode": "100644",
+      "path": "visual_proof/leakage.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "d9404e878268f20636fee9fa18d23d12387b35188aa75c54291e8f78c28682b2",
+      "source_blob": "88f7b0d108784187a15e67159f94e1e22d6cbd19"
+    },
+    {
+      "bytes": 19169,
+      "mode": "100644",
+      "path": "visual_proof/leakage.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "593ace2cb118456c075b4ac247758c98cf43eebb9c0bda2512f4e792c24e0b14",
+      "source_blob": "1a8b38a706d90333565a663621828346ac8b5ae2"
+    },
+    {
+      "bytes": 143964,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-1.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "51e6017df3c692261b2a070ef78c1e081d8924b7301061f47e2e6d2698f92bc5",
+      "source_blob": "5894e4c14c456db51c5ebb778fa9af2445abdfd9"
+    },
+    {
+      "bytes": 313704,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-2.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "596329b8690021e02816a502b78268443925fa0adbd94ee68e840a12d89829af",
+      "source_blob": "6a018196c4e3cad38209159a1a6b42f8ef907a35"
+    },
+    {
+      "bytes": 372337,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-3.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "eb1c89055a248adb19f75cb4f7fe64a7dd5e2fe3e2bd364d6d1d241e960dd630",
+      "source_blob": "71e845dff0563fabbd1656fc519060f87ded9856"
+    },
+    {
+      "bytes": 279713,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-4.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "45117aa5be29198e1f03bdb4321b4ce87fad694e8ffa68b832a0173647916e04",
+      "source_blob": "b26800472672c95a919b9087ed18a6755ef6f316"
+    },
+    {
+      "bytes": 292482,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-5.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "e281d6a1cba7cacee8387e44ca7319ace7a5e412cafd3ba75fab32656c65480d",
+      "source_blob": "ce35d03af02c930dc92214b4007fbdc22a2f67ae"
+    },
+    {
+      "bytes": 305608,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-6.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "7f2e629cc6d2756faf8f2ca58c69e8d61c40a0b8c9ef0b0ac8015d570f7c258a",
+      "source_blob": "1d1dec61e72dccc5ddae71a029e61df8c833662b"
+    },
+    {
+      "bytes": 285152,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-7.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "e456921542f4696183aa449e6a7098321e42a24085031eb1843dede57bd106f4",
+      "source_blob": "5a442822f6097d0b59af70d2001a920be10a4ecc"
     }
   ],
   "github": "tavisrudd/transversal-leakage-cost",
