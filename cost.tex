@@ -1,4 +1,5 @@
 \section{The cost of balancing two atoms}\label{sec:cost}
+\ReaderPartOf{thm:mean}
 
 Rescale the grid to \(x_j=-1+jh\), where \(h=2/N\).
 Moment agreement is invariant under this affine change. Put
@@ -12,7 +13,8 @@ Moment agreement is invariant under this affine change. Put
 \end{align}
 Since \(Lh=\pi+O(1/L)\), the first gives the fixed-distance assertion of Theorem~\ref{thm:mean}. The second is a first estimate for the joint limit.
 
-\subsection{A lower bound from the two largest atoms}
+\subsection{A lower bound from the two largest atoms}\label{subsec:large-atoms}
+\ReaderScope{local:large-atoms}{A lower bound from the two largest atoms}%
 Choose a largest atom of each law, at \(u,v\) respectively, and
 let \(e\) be the larger of the two masses left after deleting these
 atoms. Then
@@ -59,7 +61,9 @@ Taking \(p(x)=T_r(z+a(x-u))\) in~\eqref{eq:test} gives
 For \(P\le2w\) this gives \(P\ge w(1-O(w+1/r))\).
 Larger costs already satisfy this bound.
 
-\subsection{The dual problem}
+\ReaderScopeEnd%
+\subsection{The dual problem}\label{subsec:dual}
+\ReaderScope{local:dual}{The dual problem}%
 Choose adjacent nodes \(x_i,x_{i+1}\) with \(i\) even. Start with
 unit masses on them and add nonnegative masses \(a_j\) to their
 respective parity classes. Minimize \(\tau=\sum_j a_j\) subject to
@@ -94,7 +98,9 @@ norm is continuous by compactness. Taylor expansion about that
 minimizer gives \(\tau\le h\kappa_r+O_r(h^2)\),
 proving~\eqref{eq:fixed}.
 
-\subsection{Controlling the middle without controlling the ends}
+\ReaderScopeEnd%
+\subsection{Controlling the middle without controlling the ends}\label{subsec:middle}
+\ReaderScope{local:middle}{Controlling the middle without controlling the ends}%
 For growing degree the term \(hr^2\) need not be small. Instead
 choose the even left endpoint within \(2h\) of zero. For any
 polynomial feasible in~\eqref{eq:dual} put
@@ -156,3 +162,4 @@ On that segment the absolute derivative of arccosine is at least
 \(1/\sqrt{1-c^2/4}\). Thus the phase argument improves the lower
 bound on \(P/w\) in the limit by this fixed factor, a contradiction.
 \end{proof}
+\ReaderScopeEnd%

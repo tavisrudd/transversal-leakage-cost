@@ -1,4 +1,5 @@
 \section{When the grid resolves the derivative constant}\label{sec:contacts}
+\ReaderPartOf{thm:mean}
 
 Suppose \(rw=r^2h\) is bounded by a fixed constant \(C\).
 We need the exact derivative norm in the first term of
@@ -7,7 +8,8 @@ formula onto the charge grid. Ordinary rounding leaves a mass
 imbalance of the same order as the desired correction. Moving
 one contact far enough from the principal pair removes it.
 
-\subsection{Contacts of a minimizing derivative test}
+\subsection{Contacts of a minimizing derivative test}\label{subsec:derivative-contacts}
+\ReaderScope{local:derivative-contacts}{Contacts of a minimizing derivative test}%
 
 Let \(u\) minimize the pointwise derivative norm and take
 \(\norm p_\infty=1,\ p'(u)=\kappa_r\). The contracted test of
@@ -91,7 +93,9 @@ by Taylor expansion, and at the endpoints
 of \(p'\), using \(p'(u)\sim r\) and comparability of
 \(\alpha-x\) throughout. Omit that factor in lower degree.
 
-\subsection{Balancing after rounding}
+\ReaderScopeEnd%
+\subsection{Balancing after rounding}\label{subsec:round}
+\ReaderScope{local:round}{Balancing after rounding}%
 
 Choose adjacent nodes \(a,a+h\), even index first, with midpoint
 \(m\) within \(2h\) of \(u\). Round the \(t_j\) in strict order
@@ -180,8 +184,11 @@ gives full collision mass by Lemma~\ref{lem:tails}. This attains
 subsequence with \(rw\) bounded or tending to infinity, so the two
 constructions exclude any subsequence with normalized error bounded
 away from zero. This completes the proof of Theorem~\ref{thm:mean}.
+\proves{thm:mean}\uses{thm:laws, cor:large, lem:tails}
 
-\subsection{The parity of the derivative constant}
+\ReaderScopeEnd%
+\subsection{The parity of the derivative constant}\label{subsec:derivative-parity}
+\ReaderScope{local:derivative-parity}{The parity of the derivative constant}%
 
 \begin{proposition}\label{prop:parity}
 With \(k=r-1\), for sufficiently large even \(r\) we have
@@ -231,3 +238,4 @@ one-site generators need no longer give common energy laws throughout
 the gate. With the same exact endpoint and half spectral width at
 most \(L\) at every instant, how much can this freedom reduce
 the two costs?
+\ReaderScopeEnd%

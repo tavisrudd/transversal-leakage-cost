@@ -1,0 +1,14 @@
+{
+  "fig:deficits": {
+    "kind": "svg",
+    "number": 1,
+    "clip": [117, 234, 490, 350],
+    "alt": "Two stem plots. The minimum-mean deficits alternate between two and zero. The minimum-peak deficits all equal pi over two.",
+    "file": "deficits.svg",
+    "stylesheet": "drawings.css",
+    "symbols": {
+      "k(?=12345678910)": ["sec:circle", "k"],
+      "π2": ["sec:circle", "\\pi/2"]
+    }
+  }
+}

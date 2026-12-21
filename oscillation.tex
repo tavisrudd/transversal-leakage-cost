@@ -20,7 +20,7 @@ Uniformly as real \(q\to\infty\),
 \]
 In particular \(K_*(a-s)\) has the expansion above through order
 three and no fourth Taylor coefficient.
-\end{theorem}
+\end{theorem}\ReaderPlate{5}
 
 The nonnegative remainders in~\eqref{eq:remainder} force Fourier
 mass near multiples of \(q\). We first show that each cluster has
@@ -29,7 +29,8 @@ variance then costs at least the variance of rounding to the two
 neighbouring integers. The difficulty is to attain all those
 bounds at once while keeping the measure positive.
 
-\subsection{Mass near the multiples}
+\subsection{Mass near the multiples}\label{subsec:windows}
+\ReaderScope{local:windows}{Mass near the multiples}%
 Take an optimizer at \(M=M_q\). By~\eqref{eq:remainder} and the bound on \(E(q)\), every
 nonnegative remainder is \(O(q^{-4})\). Divide the integers \(k\) into
 intervals \(I_j\) centered at \(jq\) of length \(q\), splitting ties equally.
@@ -60,7 +61,9 @@ At \(l\) nearest \(jq\), the same first moment bounds on the central
 and adjacent intervals give \(S_n(l)=m_j+O_j(1/q)\). In particular
 \(m_j\to1\) for every fixed \(j\).
 
-\subsection{Locating the centres to within a vanishing error}
+\ReaderScopeEnd%
+\subsection{Locating the centres to within a vanishing error}\label{subsec:centres}
+\ReaderScope{local:centres}{Locating the centres to within a vanishing error}%
 We need a band-limited test that isolates first displacements
 while keeping the Taylor errors summable across all clusters.
 For each fixed integer \(J\ge2\) choose a real odd sequence \(d\) supported
@@ -96,7 +99,9 @@ are summable by the sixth-power decay. Thus
 Since \(|b_J|=O(J^2)\) uniformly, letting \(J\) grow after taking the
 limit superior gives \(b_1\to0\), and then \(b_j\to0\) for every fixed \(j\).
 
-\subsection{The variance cost}
+\ReaderScopeEnd%
+\subsection{The variance cost}\label{subsec:variance}
+\ReaderScope{local:variance}{The variance cost}%
 Consider any sequence with \(\{q\}\to\theta\).
 Write \(v=\{jq\}\). Each displacement \(D=k-jq\) satisfies
 \(D^2\ge (1-2v)D+V_0(jq)\), since \((D+v)(D+v-1)\ge0\).
@@ -109,7 +114,9 @@ for \(j\ne0\). Sum over finitely many positive and negative \(j\), send \(R\)
 and the number of intervals to infinity, and use \(K/(C-g(0))\to a\).
 This gives \(\liminf q^4E(q)\ge H_1(\theta)\).
 
-\subsection{Attaining the variance bounds at rational phases}
+\ReaderScopeEnd%
+\subsection{Attaining the variance bounds at rational phases}\label{subsec:rational-phases}
+\ReaderScope{local:rational-phases}{Attaining the variance bounds at rational phases}%
 
 All parameters in this construction refer to the circle problem,
 after passage to the joint limit. In particular \(N\) below is
@@ -179,7 +186,9 @@ sample in that neighborhood is therefore nonnegative. On the remaining
 compact interval positivity follows from uniform convergence. This
 proves positivity on the whole grid.
 
-\subsection{Restoring the prescribed mean}
+\ReaderScopeEnd%
+\subsection{Restoring the prescribed mean}\label{subsec:restore-mean}
+\ReaderScope{local:restore-mean}{Restoring the prescribed mean}%
 The Fourier coefficients of this probability are one on \(p\mathbf Z\),
 \(U_j\) on \(\pm k_j+p\mathbf Z\), and zero elsewhere. For each
 positive integer \(j\) the only frequencies near \(jq\) are its floor
@@ -252,3 +261,4 @@ by comparison with \(\sum b^{-2}\).
 The atoms describe the rescaled limit. Whether the original
 boundary has corners at specific finite budgets is a separate
 question.
+\ReaderScopeEnd%

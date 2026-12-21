@@ -1,4 +1,5 @@
 \section{The second term of the minimum mean}\label{sec:second}
+\ReaderPartOf{thm:mean}
 
 Return to the charge grid of Section~\ref{sec:cost}, with
 \(r=d-1,\ h=2/N,\ w=rh\) in the joint limit. The circle reduction
@@ -7,7 +8,8 @@ locate the small atoms on the line before folding. We then need
 to attain the limiting masses without splitting any one of them
 between neighbouring nodes.
 
-\subsection{The shape of a nearly optimal law}
+\subsection{The shape of a nearly optimal law}\label{subsec:tail-shape}
+\ReaderScope{local:tail-shape}{The shape of a nearly optimal law}%
 
 \begin{lemma}\label{lem:tails}
 Suppose \(P/w\to1\). In left-to-right order of the largest atoms
@@ -67,6 +69,8 @@ times the total in the interval. A fixed fractional split at one
 atom incurs a positive deficit after division by \(w^2\), which
 the other intervals cannot offset.
 
+\ReaderScopeEnd%
+\ReaderScope{local:sharp-mean}{A lower bound and its equality conditions}%
 \paragraph{A lower bound and its equality conditions.}
 Take a mean optimizer. Write \(e=\max(e_0,e_1)\). Let \(p\) have
 norm one and maximize the derivative at the midpoint of \(u,v\).
@@ -97,7 +101,9 @@ Thus the tail masses differ by \(o(w^2)\), and both collision
 sums must saturate the bound. Conversely these mass estimates
 and concentration at single nodes as above suffice.
 
-\subsection{The construction on coarser grids}
+\ReaderScopeEnd%
+\subsection{The construction on coarser grids}\label{subsec:coarse}
+\ReaderScope{local:coarse}{The construction on coarser grids}%
 
 
 Suppose \(rw\to\infty\). Here \(h\kappa_r=w+o(w^2)\).
@@ -202,3 +208,4 @@ is optimal at first order by~\eqref{eq:joint}. The separation
 ensures that the squared masses in Lemma~\ref{lem:tails} attain
 their upper bound. This proves attainment in~\eqref{eq:lowersecond}
 when \(rw\to\infty\).
+\ReaderScopeEnd%

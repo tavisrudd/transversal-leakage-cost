@@ -110,7 +110,8 @@ This proves existence. Finally \(D\le(\mathrm e N/r)^r\) gives
 the claimed length.
 \end{proof}
 
-\subsection{First feasibility and the peak}
+\subsection{First feasibility and the peak}\label{subsec:feasibility}
+\ReaderScope{local:feasibility}{First feasibility and the peak}%
 The signed masses
 \[
                2^{1-d}(-1)^j\binom dj,\qquad 0\le j\le d,
@@ -146,7 +147,9 @@ At \(N=d\) the two functions, up to a common phase, are
 At \(y=\pi/4\) one vanishes for even \(d\). For odd \(d\)
 both squared moduli have minimum \(2^{1-d}\) there.
 
-\subsection{Exact costs at distances two and three}
+\ReaderScopeEnd%
+\subsection{Exact costs at distances two and three}\label{subsec:small}
+\ReaderScope{local:small}{Exact costs at distances two and three}%
 
 Increasing the spectral budget by one charge need not buy any
 improvement. The width of the resulting steps depends on the
@@ -158,7 +161,7 @@ For \(d=2,3\) and \(N\ge d\), put
             M=2^{d-1}\left\lfloor\frac{N+1}{2^{d-1}}\right\rfloor.
 \]
 Then \(A_d(L)=2(M-1)/M^2\).
-\end{proposition}
+\end{proposition}\ReaderPlate{1}
 \begin{proof}
 At distance two with even \(N\), put odd mass one at \(1\), and even masses
 \(1-1/M,1/M\) at \(0,M\). For odd \(N\), put
@@ -251,7 +254,9 @@ and the derivative of a quadratic at zero is half the difference
 of its endpoint values. Thus the finite formula at distance three
 agrees with the leading term in Theorem~\ref{thm:mean}.
 
-\subsection{A finite algorithm for the mean}
+\ReaderScopeEnd%
+\subsection{A finite algorithm for the mean}\label{subsec:finite-mean}
+\ReaderScope{local:finite-mean}{A finite algorithm for the mean}%
 
 \begin{proposition}\label{prop:edges}
 At every feasible budget there is a mean optimizer on at most \(d+2\)
@@ -293,3 +298,4 @@ shows that improvement requires
 \(\binom{2d}d<2(d+1)\binom d{d/2}\). This fails at four and the
 ratio of left to right increases by the factor
 \((2d+1)(2d+3)/((d+3)(d+1))\) on stepping by two.
+\ReaderScopeEnd%

@@ -1,0 +1,571 @@
+\ReaderSymbol{sec:endpoint}{d}{Distance requirement}{Integer}{Every operator supported on fewer than $d$ sites has scalar compression to the code.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{L}{Half-width budget}{Nonnegative real number}{Upper bound on half the width of the full physical spectrum of $H$.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{Z}{Logical Pauli Z}{Operator}{The target logical gate, up to scalar phase.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{V}{Encoding}{Isometry}{Maps one logical qubit into the physical tensor product.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{H}{Generator}{Hermitian operator}{Time-independent sum of Hermitian one-site operators.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{t}{Gate time}{Real number}{Time in the unit gate interval $[0,1]$.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{x}{Logical input}{Unit vector}{A fixed input in the logical qubit.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{p_x}{Leakage}{Probability}{Probability of failing the code test at time $t$ for logical input $x$.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{P}{Mean cost}{Probability}{Largest time-averaged leakage over fixed logical inputs.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{P_{\max}}{Peak cost}{Probability}{Largest leakage over logical inputs and gate times.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{N}{Last charge index}{Integer}{$N=\lfloor 2L/\pi\rfloor$. Feasibility requires $N\ge d$.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{r}{Moment order}{Integer}{The largest required order of moment agreement, $r=d-1$.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{h}{Grid spacing}{Positive real number}{The spacing $2/N$ of the rescaled charge grid.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{w}{Cost scale}{Positive real number}{The product $rh$, asymptotic to $\pi d/L$ in the joint limit.}{}{sec:endpoint}
+\ReaderAlias{sec:endpoint}{w}{w^2,w^3}
+\ReaderSymbol{sec:endpoint}{A_d}{Optimal mean}{Infimum}{Infimum of the mean cost over the allowed encodings and generators for the specified distance and width.}{}{sec:endpoint}
+\ReaderUse{paper-start}{sec:endpoint}{d}
+\ReaderUse{paper-start}{sec:endpoint}{L}
+\ReaderUse{paper-start}{sec:endpoint}{Z}
+\ReaderSymbol{sec:endpoint}{\rho}{Circle measure}{Positive measure}{An even measure on $\mathbb R/\pi\mathbb Z$, normalized by the integral of $|\sin y|$.}{}{eq:circle}
+\ReaderSymbol{sec:endpoint}{M}{Mean budget}{Real number}{Upper budget for the normalized mean cost in the joint limit.}{}{eq:circle}
+\ReaderSymbol{sec:endpoint}{K}{Peak budget}{Real number}{Upper budget for the normalized peak cost in the joint limit.}{}{eq:circle}
+\ReaderSymbol{sec:endpoint}{m}{Total mass}{Nonnegative real number}{The total mass of $\rho$.}{}{eq:circle}
+\ReaderSymbol{sec:endpoint}{c_k}{Cosine coefficient}{Real number}{The integral of $\cos(2ky)$ against $\rho$.}{}{eq:circle}
+\ReaderSymbol{sec:endpoint}{y}{Circle coordinate}{Angle modulo pi}{Coordinate on $\mathbb R/\pi\mathbb Z$.}{}{eq:circle}
+\ReaderSymbol{sec:endpoint}{k}{Cosine index}{Positive integer}{Index of the cosine test $\cos(2ky)$.}{}{eq:circle}
+\ReaderUse{sec:circle}{sec:endpoint}{\rho}
+\ReaderUse{sec:circle}{sec:endpoint}{M}
+\ReaderUse{sec:circle}{sec:endpoint}{K}
+\ReaderUse{sec:circle}{sec:endpoint}{m}
+\ReaderUse{sec:circle}{sec:endpoint}{c_k}
+\ReaderUse{sec:circle}{sec:endpoint}{k}
+\ReaderSymbol{sec:circle}{\pi/2}{Minimum peak}{Real number}{The common deficit of the uniform measure and the least normalized peak budget.}{}{eq:sine}
+\ReaderSymbol{sec:endpoint}{\kappa_r}{Minimized derivative norm}{Positive real number}{Minimum over the evaluation point of the largest absolute derivative over real polynomials of degree at most $r$ bounded by one on the interval.}{}{thm:mean}
+\ReaderUse{sec:cost}{sec:endpoint}{r}
+\ReaderUse{sec:cost}{sec:endpoint}{h}
+\ReaderUse{sec:cost}{sec:endpoint}{w}
+\ReaderUse{sec:circle}{sec:endpoint}{r}
+\ReaderUse{sec:circle}{sec:endpoint}{h}
+\ReaderUse{sec:circle}{sec:endpoint}{w}
+\ReaderUse{sec:second}{sec:endpoint}{r}
+\ReaderUse{sec:second}{sec:endpoint}{h}
+\ReaderUse{sec:second}{sec:endpoint}{w}
+\ReaderUse{sec:contacts}{sec:endpoint}{r}
+\ReaderUse{sec:contacts}{sec:endpoint}{h}
+\ReaderUse{sec:contacts}{sec:endpoint}{w}
+\ReaderUse{sec:cost}{sec:endpoint}{\kappa_r}
+\ReaderUse{sec:second}{sec:endpoint}{\kappa_r}
+\ReaderUse{sec:contacts}{sec:endpoint}{\kappa_r}
+\ReaderUse{sec:frontier}{sec:endpoint}{M}
+\ReaderUse{sec:frontier}{sec:endpoint}{K}
+\ReaderUse{sec:osc}{sec:endpoint}{M}
+\ReaderUse{sec:osc}{sec:endpoint}{K}
+\ReaderUse{sec:laws}{sec:endpoint}{d}
+\ReaderUse{sec:laws}{sec:endpoint}{L}
+\ReaderUse{sec:laws}{sec:endpoint}{H}
+\ReaderUse{sec:laws}{sec:endpoint}{V}
+\ReaderUse{sec:laws}{sec:endpoint}{x}
+\ReaderUse{sec:laws}{sec:endpoint}{t}
+\ReaderUse{sec:laws}{sec:endpoint}{p_x}
+\ReaderUse{sec:laws}{sec:endpoint}{P}
+\ReaderUse{sec:laws}{sec:endpoint}{N}
+\ReaderUse{sec:laws}{sec:endpoint}{r}
+\ReaderUse{sec:laws}{sec:endpoint}{A_d}
+\ReaderUse{sec:cost}{sec:endpoint}{L}
+\ReaderUse{sec:cost}{sec:endpoint}{P}
+\ReaderUse{sec:cost}{sec:endpoint}{N}
+\ReaderUse{sec:cost}{sec:endpoint}{A_d}
+\ReaderUse{sec:circle}{sec:endpoint}{d}
+\ReaderUse{sec:circle}{sec:endpoint}{P}
+\ReaderUse{sec:second}{sec:endpoint}{d}
+\ReaderUse{sec:second}{sec:endpoint}{N}
+\ReaderUse{sec:second}{sec:endpoint}{P}
+\ReaderUse{sec:laws}{sec:endpoint}{P_{\max}}
+\ReaderUse{sec:circle}{sec:endpoint}{P_{\max}}
+\ReaderSymbol{sec:laws}{\mu_b}{Charge law}{Probability law}{Distribution of occupied charges in logical sector $b$, supported on charges of parity $b$.}{}{eq:match}
+\ReaderAlias{sec:laws}{\mu_b}{\mu_0,\mu_1}
+\ReaderSymbol{sec:laws}{f_b}{Sector amplitude}{Complex function}{Fourier amplitude of the charge law in sector $b$ at gate time $t$.}{}{eq:match}
+\ReaderAlias{sec:laws}{f_b}{f_0,f_1}
+\ReaderSymbol{sec:laws}{b}{Logical sector}{Binary index}{Labels the even and odd charge laws.}{}{eq:match}
+\ReaderSymbol{sec:laws}{j}{Charge index}{Integer}{Integer charge, with physical energy spacing $\pi$ after the common shift.}{}{eq:match}
+\ReaderSymbol{sec:laws}{p}{Moment test}{Real polynomial}{The compatibility test ranges over polynomials of degree at most $r$.}{}{eq:match}
+\ReaderSymbol{sec:cost}{x_j}{Charge node}{Real number}{The node $-1+jh$ of the rescaled charge grid.}{}{sec:cost}
+\ReaderAlias{sec:cost}{x_j}{x_i,x_{i+1},x_j^2}
+\ReaderSymbol{sec:cost}{j}{Grid index}{Integer}{Index of a node of the rescaled charge grid.}{}{sec:cost}
+\ReaderSymbol{sec:cost}{u}{Principal charge}{Real number}{Location of the selected largest atom of the first law.}{}{sec:cost}
+\ReaderSymbol{sec:cost}{v}{Other principal charge}{Real number}{Location of the selected largest atom of the second law.}{}{sec:cost}
+\ReaderSymbol{sec:cost}{e}{Larger tail mass}{Probability}{Larger of the two masses left after deleting the selected largest atom of each law.}{}{sec:cost}
+\ReaderAlias{sec:cost}{e}{e^2}
+\ReaderSymbol{sec:cost}{T_r}{Chebyshev polynomial}{Real polynomial}{Chebyshev polynomial of the first kind of degree $r$.}{}{sec:cost}
+\ReaderSymbol{sec:circle}{\mu'_b}{Tail law}{Positive measure}{Charge law in sector $b$ after removing its largest atom.}{}{eq:meanlin}
+\ReaderSymbol{sec:circle}{e_b}{Tail mass}{Nonnegative real number}{Mass of the tail in sector $b$.}{}{eq:meanlin}
+\ReaderSymbol{sec:circle}{u_b}{Principal charge}{Real number}{Location of the largest atom in sector $b$ after ordering the two laws by these locations.}{}{eq:meanlin}
+\ReaderAlias{sec:circle}{u_b}{u_0,u_1}
+\ReaderSymbol{sec:circle}{u}{Left principal charge}{Real number}{The smaller principal charge, $u_0$.}{}{eq:meanlin}
+\ReaderSymbol{sec:circle}{v}{Right principal charge}{Real number}{The larger principal charge, $u_1$.}{}{eq:meanlin}
+\ReaderSymbol{sec:frontier}{a}{Minimum peak}{Real number}{The constant $\pi/2$.}{}{sec:frontier}
+\ReaderSymbol{sec:frontier}{K_*}{Peak frontier}{Function}{Least attainable peak budget at the given mean budget.}{}{sec:frontier}
+\ReaderSymbol{sec:frontier}{M_q}{Polygon mean}{Function}{$(1-1/q)K_0(q)$ for real $q\ge2$. For integer $q$ it is the mean cost of the polygon optimizer.}{}{thm:polygon}
+\ReaderSymbol{sec:frontier}{K_0}{Polygon lower bound}{Function}{The smooth bound $q\tan(a/q)$, attained at integer $q$.}{}{thm:polygon}
+\ReaderSymbol{sec:frontier}{\alpha}{Angle parameter}{Real number}{The ratio $a/q$ for the polygon bound.}{}{thm:polygon}
+\ReaderSymbol{sec:frontier}{u_k}{Normalized Fourier coefficient}{Real number}{The Fourier coefficient at $k$ of the normalized circle probability, including $u_0=1$.}{}{thm:polygon}
+\ReaderAlias{sec:frontier}{u_k}{u_0}
+\ReaderSymbol{sec:frontier}{\lambda}{Atom at zero}{Probability}{Mass of zero for the normalized circle probability.}{}{thm:polygon}
+\ReaderSymbol{sec:osc}{V_0}{Rounding variance}{Function}{$\{t\}(1-\{t\})$, the variance of rounding $t$ to its neighboring integers with mean preserved.}{}{thm:osc}
+\ReaderSymbol{sec:osc}{H_1}{Periodic correction}{Function}{Coefficient of $q^{-4}$ in the excess over the smooth peak lower bound.}{}{thm:osc}
+\ReaderSymbol{sec:osc}{E}{Excess above the lower bound}{Function}{Difference $K_*(M_q)-K_0(q)$.}{}{thm:osc}
+\ReaderSymbol{sec:osc}{B}{Smooth peak lower bound}{Function}{The function satisfying $B(M_q)=K_0(q)$.}{}{thm:osc}
+\ReaderAlias{sec:osc}{B}{B',B''}
+\ReaderSymbol{sec:osc}{I_j}{Fourier window}{Interval}{Window of length $q$ centered at $jq$, with ties shared equally.}{}{thm:osc}
+\ReaderAlias{sec:osc}{I_j}{I_{\pm1}}
+\ReaderSymbol{sec:osc}{m_j}{Window mass}{Nonnegative real number}{Sum of the Fourier coefficients in window $I_j$.}{}{thm:osc}
+\ReaderAlias{sec:osc}{m_j}{m_0}
+\ReaderSymbol{sec:osc}{b_j}{Window first moment}{Real number}{First moment of those coefficients about the window center $jq$.}{}{thm:osc}
+\ReaderAlias{sec:osc}{b_j}{b_1,b_J,b_{b-j}}
+\ReaderSymbol{sec:osc}{S_n}{Triangular sum}{Function}{Sum of the Fourier coefficients weighted by the triangular profile of width $2n$ centered at the argument.}{}{thm:osc}
+\ReaderSymbol{sec:second}{\nu_0}{First limiting tail}{Positive measure}{Weak limit of the left rescaled tail, with original mass divided by $w$.}{}{lem:tails}
+\ReaderSymbol{sec:second}{\nu_1}{Second limiting tail}{Positive measure}{Weak limit of the right rescaled tail, with original mass divided by $w$.}{}{lem:tails}
+\ReaderSymbol{sec:second}{\nu}{Signed tail limit}{Signed measure}{The difference $\nu_0-\nu_1$.}{}{lem:tails}
+\ReaderSymbol{sec:second}{y_j}{Limiting tail position}{Real number}{$\pi(j+1/2)$, with $j$ ranging over the integers.}{}{lem:tails}
+\ReaderAlias{sec:second}{y_j}{y_j^2}
+\ReaderSymbol{sec:contacts}{C}{Grid scale bound}{Positive real number}{Fixed bound on $r^2h$ in this section.}{}{sec:contacts}
+\ReaderSymbol{sec:contacts}{u}{Derivative evaluation point}{Real number}{A point minimizing the pointwise norm of derivative evaluation in the definition of $\kappa_r$.}{}{sec:contacts}
+\ReaderAlias{sec:contacts}{u}{u^2}
+\ReaderSymbol{sec:contacts}{t_j}{Contact point}{Real number}{A point supporting the signed evaluation formula, at which the extremal polynomial takes value plus or minus one.}{}{sec:contacts}
+\ReaderAlias{sec:contacts}{t_j}{t_i,t_1,t_r,t_j^2}
+\ReaderSymbol{sec:contacts}{p}{Extremal polynomial}{Real polynomial}{The degree-at-most-$r$ test bounded by one with $p'(u)=\kappa_r$.}{}{sec:contacts}
+\ReaderAlias{sec:contacts}{p}{p',p'',p''',p^2,p_\infty}
+\ReaderUse{sec:osc}{sec:frontier}{a}
+\ReaderUse{sec:osc}{sec:frontier}{K_*}
+\ReaderUse{sec:osc}{sec:frontier}{M_q}
+\ReaderUse{sec:osc}{sec:frontier}{K_0}
+\ReaderUse{sec:osc}{sec:frontier}{u_k}
+\ReaderUse{sec:osc}{sec:frontier}{\lambda}
+\ReaderSymbol{local:dual}{p}{Dual polynomial}{Degree-at-most-$r$ polynomial}{The dual test, bounded above at even nodes and below at odd nodes.}{}{eq:dual}
+\ReaderSymbol{local:dual}{\tau}{Minimum added mass}{Nonnegative real number}{Minimum sum of the balancing masses in the primal problem.}{}{eq:dual}
+\ReaderSymbol{local:dual}{a_j}{Added mass}{Nonnegative real number}{Mass added at charge node $x_j$ in the balancing problem.}{}{eq:dual}
+\ReaderSymbol{local:dual}{B}{Polynomial norm}{Nonnegative real number}{The uniform norm of the dual polynomial on the whole rescaled interval.}{}{eq:dual}
+\ReaderSymbol{local:middle}{m}{Damping exponent}{Positive integer}{The power of the endpoint factor $1-x^2$ used to control the maximum.}{}{subsec:middle}
+\ReaderSymbol{local:middle}{s}{Damped degree bound}{Integer}{Degree bound $r+2m$ after adding the endpoint damping factor.}{}{subsec:middle}
+\ReaderAlias{local:middle}{s}{s^2,s^j}
+\ReaderSymbol{local:middle}{C}{Damping constant}{Positive real number}{Absolute constant in $m=\lceil Crw\rceil$.}{}{subsec:middle}
+\ReaderSymbol{local:middle}{q}{Damped polynomial}{Real polynomial}{The dual test $p$ multiplied by $(1-x^2)^m$.}{}{subsec:middle}
+\ReaderAlias{local:middle}{q}{q'}
+\ReaderSymbol{local:middle}{F}{Trigonometric test}{Trigonometric polynomial}{The damped polynomial evaluated at $x=\cos\theta$.}{}{subsec:middle}
+\ReaderAlias{local:middle}{F}{F',F'',F^{(j)},F_\infty}
+\ReaderSymbol{local:middle}{\theta_*}{Absolute maximizer}{Angle}{A point of $[0,\pi]$ where $|F|$ attains its maximum.}{}{subsec:middle}
+\ReaderSymbol{local:middle}{\delta}{Distance to an endpoint}{Nonnegative real number}{Distance from the absolute maximizer to the nearer endpoint of $[0,\pi]$.}{}{subsec:middle}
+\ReaderSymbol{local:middle}{B}{Damped norm}{Nonnegative real number}{The uniform norm of the trigonometric test $F$.}{}{subsec:middle}
+\ReaderSymbol{local:middle}{p}{Dual polynomial}{Degree-at-most-$r$ polynomial}{The feasible polynomial before damping.}{}{subsec:middle}
+\ReaderSymbol{local:feasibility}{D_d}{Parity correction}{Nonnegative integer}{The central binomial coefficient at even distance and zero at odd distance.}{}{subsec:feasibility}
+\ReaderSymbol{local:feasibility}{y}{Half gate phase}{Angle}{$\pi t/2$ in the first feasible interval.}{}{subsec:feasibility}
+\ReaderSymbol{local:small}{M}{Truncated charge span}{Positive integer}{Largest multiple of $2^{d-1}$ at most $N+1$.}{}{prop:small}
+\ReaderAlias{local:small}{M}{M^2}
+\ReaderSymbol{local:small}{e}{Larger tail mass}{Probability}{Larger of the two masses outside a chosen heaviest charge of each law.}{}{prop:small}
+\ReaderAlias{local:small}{e}{e^2}
+\ReaderSymbol{local:finite-mean}{z_j}{Charge probability}{Probability}{Probability at charge $j$ in the sector of that charge.}{}{prop:edges}
+\ReaderAlias{local:finite-mean}{z_j}{z_j^2}
+\ReaderSymbol{local:finite-mean}{C_b}{Collision sum}{Probability}{Sum of squared charge probabilities in sector $b$.}{}{prop:edges}
+\ReaderAlias{local:finite-mean}{C_b}{C_0,C_1}
+\ReaderSymbol{local:finite-mean}{S}{Vertex support}{Set of charges}{The occupied charge indices on a vertex of the feasible polytope.}{}{prop:edges}
+\ReaderSymbol{local:sine}{\epsilon}{Contraction margin}{Positive real number}{A fixed margin less than one quarter, taken to zero after the large-degree limit.}{}{subsec:sine}
+\ReaderSymbol{local:sine}{a}{Contraction scale}{Real number}{$1-2\epsilon$, used in the Chebyshev argument.}{}{subsec:sine}
+\ReaderSymbol{local:sine}{l}{Cutoff order}{Odd integer}{Order of the polynomial cutoff, asymptotic to $r^{3/4}$.}{}{subsec:sine}
+\ReaderAlias{local:sine}{l}{l^2}
+\ReaderSymbol{local:sine}{n}{Chebyshev degree}{Integer}{The degree $r-2(l-1)$ left after reserving degrees for the cutoff.}{}{subsec:sine}
+\ReaderSymbol{local:sine}{D}{Local cutoff}{Real polynomial}{The squared sine ratio that localizes the test near the principal charge $u$.}{}{subsec:sine}
+\ReaderSymbol{local:sine}{p}{Localized test}{Real polynomial}{The cutoff times a shifted and contracted Chebyshev polynomial, oriented for positive derivative at $u$.}{}{subsec:sine}
+\ReaderSymbol{local:sine}{z}{Chebyshev zero}{Real number}{A zero of the degree-$n$ Chebyshev polynomial close to $au$.}{}{subsec:sine}
+\ReaderAlias{local:sine}{z}{z^2}
+\ReaderSymbol{local:sine}{\lambda}{Frequency scale}{Positive real number}{Local phase slope used to transport each rescaled tail to the circle.}{}{subsec:sine}
+\ReaderSymbol{local:sine}{T_n}{Chebyshev polynomial}{Real polynomial}{Chebyshev polynomial of the first kind of degree $n$.}{}{subsec:sine}
+\ReaderSymbol{local:sine}{y}{Circle coordinate}{Angle modulo pi}{The pushforward coordinate $\lambda(x-u_b)$ modulo $\pi$.}{}{subsec:sine}
+\ReaderSymbol{local:interpolate}{R}{Smooth circle density}{Even function}{Smooth density approximating the circle measure, extended periodically to the real line.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{\xi}{Fourier argument}{Real number}{Frequency of the cosine or exponential test on the lifted density.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{H_0}{Lifted density}{Nonnegative function}{Periodic density multiplied by the squared sinc factor.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{g}{Signed lift}{Integrable function}{The lifted density multiplied by the sign of the sine.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{g_+}{Positive part}{Nonnegative function}{The positive part of the signed lift.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{g_-}{Negative part}{Nonnegative function}{The magnitude of the negative part of the signed lift.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{C}{Cosine transform}{Function}{Cosine transform of the lifted density; it interpolates the circle coefficients between the even frequencies.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{F}{Band-limited test}{Finite sum of exponentials}{A sum of exponentials with frequencies in the interval $[-1,1]$.}{}{eq:reproduce}
+\ReaderAlias{local:interpolate}{F}{F'}
+\ReaderSymbol{local:correct}{s}{Damped degree bound}{Integer}{The degree bound $r+2m_0$ after endpoint damping.}{}{subsec:correct}
+\ReaderAlias{local:correct}{s}{s^2}
+\ReaderSymbol{local:correct}{m_0}{Damping exponent}{Positive integer}{Exponent of the polynomial endpoint damping factor.}{}{subsec:correct}
+\ReaderSymbol{local:correct}{\Delta}{Rescaled mesh}{Positive real number}{The mesh $sh$ in the magnified charge coordinate.}{}{subsec:correct}
+\ReaderAlias{local:correct}{\Delta}{\Delta^2,\Delta^3}
+\ReaderSymbol{local:correct}{T}{Truncation radius}{Real number}{Fixed half-length of the rescaled interval on which preliminary masses are sampled.}{}{subsec:correct}
+\ReaderSymbol{local:correct}{y_j}{Magnified charge node}{Real number}{The rescaled node $sx_j$ used to sample the lift.}{}{subsec:correct}
+\ReaderSymbol{local:correct}{b_j}{Preliminary mass}{Nonnegative real number}{Sampled positive or negative tail mass assigned at node $j$ according to its parity.}{}{subsec:correct}
+\ReaderSymbol{local:correct}{p}{Dual polynomial}{Degree-at-most-$r$ polynomial}{Polynomial subject to the alternating bounds of the dual balancing problem.}{}{subsec:correct}
+\ReaderSymbol{local:correct}{F}{Band-limited test}{Trigonometric polynomial}{The damped dual test evaluated at the rescaled sine coordinate.}{}{subsec:correct}
+\ReaderAlias{local:correct}{F}{F'}
+\ReaderSymbol{local:correct}{q}{Damped polynomial}{Real polynomial}{Dual polynomial after multiplying by the endpoint damping factor.}{}{subsec:correct}
+\ReaderSymbol{local:certified}{q}{Grid size}{Even integer}{Number of points on the circle grid used for the restricted program.}{}{prop:cert}
+\ReaderAlias{local:certified}{q}{q^2}
+\ReaderSymbol{local:certified}{K^{[q]}}{Restricted peak frontier}{Function}{Least peak budget among measures supported on the $q$-point grid.}{}{prop:cert}
+\ReaderSymbol{local:certified}{\sigma_q}{Rounding factor}{Real number}{$(1+\cos(\pi/q))/2$, the retained fraction guaranteed for the sine integral.}{}{prop:cert}
+\ReaderSymbol{local:certified}{p_z}{Rounding probability}{Probability}{Probability of assigning a mass at $y$ to grid point $z$.}{}{prop:cert}
+\ReaderSymbol{local:certified}{b_j}{Sine weight}{Nonnegative real number}{The weight $\sqrt{2/q}\sin(\pi j/q)$, extended by zero outside $1,\ldots,q-1$.}{}{prop:cert}
+\ReaderAlias{local:certified}{b_j}{b_{j+\ell}}
+\ReaderSymbol{local:certified}{d_\ell}{Rounding Fourier coefficient}{Nonnegative real number}{Autocorrelation at lag $\ell$ of the finite sine weights.}{}{prop:cert}
+\ReaderAlias{local:certified}{d_\ell}{d_0,d_1}
+\ReaderSymbol{local:coarse}{\sigma}{Damping scale}{Positive real number}{The scale $Aw$ for the rational damping profile.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{\sigma}{\sigma^2}
+\ReaderSymbol{local:coarse}{W}{Rational damping profile}{Function}{Weight on the rescaled charge interval that equals one at zero and suppresses the ends.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{W}{W^{-1}}
+\ReaderSymbol{local:coarse}{Q}{Damped trigonometric test}{Function}{The dual polynomial multiplied by the rational weight, both evaluated at the cosine of the angle.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{Q}{Q',Q'',Q_\infty}
+\ReaderSymbol{local:coarse}{B}{Damped norm}{Nonnegative real number}{Uniform norm of the rationally damped test.}{}{subsec:coarse}
+\ReaderSymbol{local:coarse}{m}{Rational weight exponent}{Positive integer}{The exponent $\lceil r\sigma\rceil$ of the rational damping factor.}{}{subsec:coarse}
+\ReaderSymbol{local:coarse}{b}{Pole parameter}{Real number}{$\sqrt{1+\sigma^2}-\sigma$, giving the possible poles at $\pm b$ and $\pm1/b$.}{}{subsec:coarse}
+\ReaderSymbol{local:coarse}{z}{Unit circle coordinate}{Complex number}{$e^{i\theta}$ for the angle of the damped test.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{z}{z^r}
+\ReaderSymbol{local:coarse}{J}{Pole-cancelling factor}{Rational function}{A factor of modulus one on the unit circle that cancels the possible poles inside it.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{J}{J^{-1}}
+\ReaderSymbol{local:derivative-contacts}{Q}{Contact polynomial}{Monic polynomial}{The nodal polynomial whose roots are the signed evaluation contacts.}{}{subsec:derivative-contacts}
+\ReaderAlias{local:derivative-contacts}{Q}{Q'}
+\ReaderSymbol{local:round}{a}{Even principal node}{Real number}{First of the adjacent charge nodes used to place the two principal masses.}{}{subsec:round}
+\ReaderSymbol{local:round}{m}{Midpoint}{Real number}{Midpoint of the adjacent principal nodes chosen near $u$.}{}{subsec:round}
+\ReaderSymbol{local:round}{b_j}{Rounded contact}{Grid node}{Contact $t_j$ rounded in order to the parity given by the sign of its weight.}{}{subsec:round}
+\ReaderSymbol{local:round}{B}{Rounded contact polynomial}{Monic polynomial}{The polynomial with roots at the rounded contact nodes.}{}{subsec:round}
+\ReaderAlias{local:round}{B}{B'}
+\ReaderUse{local:correct}{local:interpolate}{g}
+\ReaderUse{local:correct}{local:interpolate}{g_+}
+\ReaderUse{local:correct}{local:interpolate}{g_-}
+\ReaderUse{sec:circle}{sec:cost}{x_j}
+\ReaderUse{sec:second}{sec:cost}{x_j}
+\ReaderSymbol{local:polygons}{q}{Polygon parameter}{Real number}{Continuous parameter at least two, with integer values corresponding to regular polygons.}{}{thm:polygon}
+\ReaderAlias{local:polygons}{q}{q^2,q^{-1}}
+\ReaderSymbol{local:polygons}{t}{Unit-period circle coordinate}{Real number}{Circle coordinate $y/\pi$ modulo one.}{}{thm:polygon}
+\ReaderSymbol{local:polygons}{\mu}{Normalized circle measure}{Probability measure}{The original measure plus the mass needed at zero to make total mass equal to $K$, then divided by $K$.}{}{thm:polygon}
+\ReaderSymbol{local:polygons}{g}{Dual test on the line}{Even function}{Compactly supported test on the interval of radius $1/q$ used to derive the polygon lower bound.}{}{thm:polygon}
+\ReaderAlias{local:polygons}{g}{g'',\widehat g}
+\ReaderSymbol{local:polygons}{C}{Dual normalization}{Real number}{The constant $(\alpha/\sin\alpha)^2$ in the compactly supported test.}{}{thm:polygon}
+\ReaderSymbol{local:windows}{j}{Window index}{Integer}{Index of the Fourier window centered at $jq$.}{}{eq:windows}
+\ReaderSymbol{local:windows}{k}{Fourier index}{Integer}{Index of a Fourier coefficient of the normalized circle probability.}{}{eq:windows}
+\ReaderAlias{local:windows}{k}{k^2}
+\ReaderSymbol{local:windows}{n}{Triangle width parameter}{Positive integer}{Parameter controlling the triangular weights of the Fejér sum.}{}{eq:windows}
+\ReaderSymbol{local:windows}{l}{Triangle center}{Integer}{Center of the modulated triangular Fourier sum.}{}{eq:windows}
+\ReaderSymbol{local:centres}{J}{Test window index}{Positive integer}{Fixed window for which the first moment is isolated by a test function.}{}{subsec:centres}
+\ReaderAlias{local:centres}{J}{J^3}
+\ReaderSymbol{local:centres}{f}{Interpolation test}{Function}{Squared sinc plus shifted corrections with prescribed derivatives at integer sample points.}{}{subsec:centres}
+\ReaderAlias{local:centres}{f}{f',f''}
+\ReaderSymbol{local:centres}{d_j}{Test derivative}{Real number}{Prescribed value of the derivative of the interpolation test at integer $j$.}{}{subsec:centres}
+\ReaderSymbol{local:centres}{\phi}{Fourier transform}{Function}{Compactly supported transform of the interpolation test.}{}{subsec:centres}
+\ReaderSymbol{local:variance}{R}{Displacement cutoff}{Positive real number}{Bound on the magnitude of the displacement from the center of a Fourier window.}{}{subsec:variance}
+\ReaderAlias{local:variance}{R}{R^{-1}}
+\ReaderSymbol{local:variance}{D}{Frequency displacement}{Real number}{Difference between an integer frequency and the window center $jq$.}{}{subsec:variance}
+\ReaderAlias{local:variance}{D}{D^2}
+\ReaderSymbol{local:variance}{\theta}{Limiting fractional phase}{Real number}{Limit of the fractional part of the polygon parameter along the chosen sequence.}{}{subsec:variance}
+\ReaderSymbol{local:rational-phases}{b}{Phase denominator}{Positive integer}{Fixed denominator of the reduced rational phase $r/b$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{b}{b^2,b^{-2},b^{-3}}
+\ReaderSymbol{local:rational-phases}{r}{Phase numerator}{Positive integer}{Fixed numerator of the reduced rational phase with $1\le r<b$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{r}{r^{-1}}
+\ReaderSymbol{local:rational-phases}{N}{Integer part}{Integer}{Integer part of the polygon parameter in the rational construction.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{N}{N^2,N^4}
+\ReaderSymbol{local:rational-phases}{p}{Sampling grid size}{Positive integer}{Number of grid points, $bN+r$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{p}{p^{-3}}
+\ReaderSymbol{local:rational-phases}{q}{Polygon parameter}{Real number}{The rational value $p/b$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{q}{q^{-4}}
+\ReaderSymbol{local:rational-phases}{l}{Sample index}{Integer}{Index of the point $l/p$ in the sampling grid.}{}{subsec:rational-phases}
+\ReaderSymbol{local:rational-phases}{v_j}{Fractional displacement}{Real number}{Fractional part of $jr/b$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{v_j}{v_{b-j}}
+\ReaderSymbol{local:rational-phases}{k_j}{Lower frequency}{Integer}{The floor of the window center $jq$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{k_j}{k_{b-j}}
+\ReaderSymbol{local:rational-phases}{U_j}{Designed Fourier coefficient}{Real number}{Coefficient associated with $k_j$ in the sampled probability.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{U_j}{U_{b-j}}
+\ReaderSymbol{local:rational-phases}{\mu_l}{Sample weight}{Probability}{Mass at the grid point $l/p$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{\mu_l}{\mu_0}
+\ReaderSymbol{local:rational-phases}{z}{Inverse grid size}{Positive real number}{The small expansion parameter $1/p$.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{z}{z^2}
+\ReaderSymbol{local:derivative-contacts}{\alpha}{Exterior turning point}{Real number}{Exterior zero of the derivative in the full-degree case, reflected to lie beyond one.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{\beta}{Exterior level crossing}{Real number}{One of the two crossings of the levels plus or minus one beyond the exterior turning point.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{\gamma}{Exterior level crossing}{Real number}{The other crossing of the levels plus or minus one beyond the exterior turning point.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{D}{Angular speed}{Function}{Ratio relating the derivative in the angular coordinate to the square root of one minus the squared test value.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{\lambda_j}{Contact weight}{Real number}{Signed coefficient of evaluation at contact $t_j$ in the derivative representation.}{}{subsec:derivative-contacts}
+\ReaderUse{local:centres}{local:polygons}{q}
+\ReaderUse{local:centres}{local:polygons}{g}
+\ReaderUse{local:variance}{local:polygons}{q}
+\ReaderUse{local:variance}{local:polygons}{g}
+\ReaderUse{local:variance}{local:polygons}{C}
+\ReaderUse{local:restore-mean}{local:polygons}{g}
+\ReaderUse{local:restore-mean}{local:polygons}{C}
+\ReaderUse{local:tail-shape}{sec:cost}{u}
+\ReaderUse{local:tail-shape}{sec:cost}{v}
+\ReaderUse{local:correct}{sec:laws}{j}
+\ReaderSymbol{paper-start}{\pi}{Pi}{Real constant}{The ratio of a circle’s circumference to its diameter.}{}{sec:endpoint}
+\ReaderAlias{paper-start}{\pi}{\pi^2,\pi^3}
+\ReaderUse{sec:endpoint}{paper-start}{\pi}
+\ReaderUse{sec:laws}{paper-start}{\pi}
+\ReaderUse{sec:cost}{paper-start}{\pi}
+\ReaderUse{sec:circle}{paper-start}{\pi}
+\ReaderUse{sec:frontier}{paper-start}{\pi}
+\ReaderUse{sec:osc}{paper-start}{\pi}
+\ReaderUse{sec:second}{paper-start}{\pi}
+\ReaderUse{sec:contacts}{paper-start}{\pi}
+\ReaderSymbol{sec:endpoint}{O}{Big O}{Asymptotic bound}{The magnitude is bounded by a constant times the indicated quantity in the stated limit. Subscripts indicate parameters on which the constant may depend.}{}{thm:mean}
+\ReaderAlias{sec:endpoint}{O}{O_d,O_r,O_\epsilon,O_R,O_T,O_{R,T},O_C,O_b,O_j,O_J,e^{O(m)}}
+\ReaderSymbol{sec:endpoint}{o}{Little o}{Asymptotic bound}{The quantity divided by the indicated scale tends to zero in the stated limit. Subscripts indicate fixed parameters.}{}{thm:mean}
+\ReaderAlias{sec:endpoint}{o}{o_{R,T},o_J,o_{j,R},o_b}
+\ReaderUse{sec:laws}{sec:endpoint}{O}
+\ReaderUse{sec:cost}{sec:endpoint}{O}
+\ReaderUse{sec:cost}{sec:endpoint}{o}
+\ReaderUse{sec:circle}{sec:endpoint}{O}
+\ReaderUse{sec:circle}{sec:endpoint}{o}
+\ReaderUse{sec:frontier}{sec:endpoint}{O}
+\ReaderUse{sec:osc}{sec:endpoint}{O}
+\ReaderUse{sec:osc}{sec:endpoint}{o}
+\ReaderUse{sec:second}{sec:endpoint}{O}
+\ReaderUse{sec:second}{sec:endpoint}{o}
+\ReaderUse{sec:contacts}{sec:endpoint}{O}
+\ReaderUse{sec:contacts}{sec:endpoint}{o}
+\ReaderSymbol{local:derivative-parity}{k}{Reduced degree}{Integer}{One less than the maximum test degree, $k=r-1$.}{}{prop:parity}
+\ReaderAlias{local:derivative-parity}{k}{k^2,k^{-2},k^{-3}}
+\ReaderSymbol{local:derivative-parity}{T_k}{Chebyshev polynomial}{Real polynomial}{Chebyshev polynomial of the first kind of degree $k$.}{}{prop:parity}
+\ReaderAlias{local:derivative-parity}{T_k}{T'_k}
+\ReaderSymbol{local:derivative-parity}{D}{Angular speed}{Function}{Angular speed of the extremal derivative test from the contact analysis.}{}{prop:parity}
+\ReaderAlias{local:derivative-parity}{D}{D'}
+\ReaderSymbol{local:small}{W}{Opposite-parity span}{Integer}{Difference $b-a$ between the two extreme nodes of opposite parity.}{}{eq:tail}
+\ReaderSymbol{local:small}{a}{First extreme node}{Integer}{Smallest node of the parity of the larger chosen charge.}{}{eq:tail}
+\ReaderSymbol{local:small}{b}{Last extreme node}{Integer}{Largest node of the parity of the smaller chosen charge.}{}{eq:tail}
+\ReaderSymbol{local:small}{i}{Smaller chosen charge}{Integer}{Smaller of the two heaviest charges, one selected from each law.}{}{eq:tail}
+\ReaderSymbol{local:small}{j}{Larger chosen charge}{Integer}{Larger of the two heaviest charges, one selected from each law.}{}{eq:tail}
+\ReaderSymbol{local:small}{y}{Shifted charge}{Real variable}{Coordinate $x-a$ measured from the first extreme node.}{}{eq:tail}
+\ReaderSymbol{local:small}{D}{Parity displacement}{Integer}{The quantity $i+j-a-b$ in the adjacent-charge case.}{}{eq:tail}
+\ReaderSymbol{local:interpolate}{y}{Lift coordinate}{Real variable}{Coordinate on the real line after lifting the periodic density.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{t}{Sinc integral variable}{Real variable}{Integration parameter in the exponential representation of sinc.}{}{eq:reproduce}
+\ReaderSymbol{local:tail-shape}{x}{Charge coordinate}{Real variable}{Coordinate on the rescaled charge interval.}{}{lem:tails}
+\ReaderAlias{local:tail-shape}{x}{x^2}
+\ReaderSymbol{local:tail-shape}{y}{Tail coordinate}{Real variable}{Magnified coordinate $r(x-u)$ centered at the left largest atom.}{}{lem:tails}
+\ReaderSymbol{local:tail-shape}{T}{Tail cutoff}{Real number}{Fixed truncation scale used to prove tightness as it tends to infinity.}{}{lem:tails}
+\ReaderSymbol{local:tail-shape}{t}{Fourier test frequency}{Real number}{Frequency in the interval $[-1,1]$ for the limiting signed tail.}{}{lem:tails}
+\ReaderSymbol{local:tail-shape}{p}{Localized polynomial}{Real polynomial}{The polynomial sine test used to control the mass away from the principal pair.}{}{lem:tails}
+\ReaderAlias{local:tail-shape}{p}{p'}
+\ReaderSymbol{local:tail-shape}{j}{Tail lattice index}{Integer}{Index of the limiting tail location $y_j$.}{}{lem:tails}
+\ReaderAlias{local:tail-shape}{j}{j^2}
+\ReaderSymbol{local:centres}{x}{Interpolation coordinate}{Real variable}{Argument of the band-limited test that interpolates values and derivatives on the integer grid.}{}{subsec:centres}
+\ReaderAlias{local:centres}{x}{x^2}
+\ReaderSymbol{local:centres}{t}{Fourier argument}{Real variable}{Argument of the transform of the band-limited test.}{}{subsec:centres}
+\ReaderSymbol{local:centres}{j}{Integer sample index}{Integer}{Index of the interpolation sample and of the Fourier window centered at $jq$.}{}{subsec:centres}
+\ReaderAlias{local:centres}{j}{j^2,j^3,j^4}
+\ReaderSymbol{local:centres}{d}{Derivative data}{Sequence}{Odd finite sequence of prescribed first derivatives at the integer samples.}{}{subsec:centres}
+\ReaderSymbol{local:round}{k}{Contact offset}{Integer}{The index $\lfloor r^{1/8}\rfloor$ of the contact to the right of $u$ whose rounded node is adjusted.}{}{subsec:round}
+\ReaderAlias{local:round}{k}{k^2}
+\ReaderSymbol{local:rational-phases}{h}{Sample residue}{Integer}{Residue class of the sample index modulo the phase denominator $b$.}{}{subsec:rational-phases}
+\ReaderSymbol{local:rational-phases}{x}{Sample coordinate}{Real number}{Unit-circle coordinate $l/p$ of the sample.}{}{subsec:rational-phases}
+\ReaderAlias{local:rational-phases}{x}{x^2}
+\ReaderSymbol{local:restore-mean}{j}{Cluster index}{Integer}{Index of a cluster of frequencies near $jq$.}{}{subsec:restore-mean}
+\ReaderAlias{local:restore-mean}{j}{j^4,j^{-4}}
+\ReaderSymbol{local:restore-mean}{D}{Frequency displacement}{Real number}{Difference $k-jq$ bounded in magnitude by one for the constructed nonzero frequencies.}{}{subsec:restore-mean}
+\ReaderAlias{local:restore-mean}{D}{D^2}
+\ReaderSymbol{local:certified}{y}{Original circle point}{Angle modulo pi}{Point whose mass is being assigned to grid nodes by the rounding probabilities.}{}{prop:cert}
+\ReaderSymbol{local:certified}{z}{Rounded circle point}{Grid angle}{Grid node that receives a portion of the mass originally at $y$.}{}{prop:cert}
+\ReaderSymbol{local:certified}{j}{Sine weight index}{Integer}{Index of a weight used in the discrete rounding kernel.}{}{prop:cert}
+\ReaderSymbol{local:middle}{x}{Charge coordinate}{Real variable}{Argument of the dual polynomial on the rescaled charge interval.}{}{subsec:middle}
+\ReaderAlias{local:middle}{x}{x^2}
+\ReaderSymbol{local:middle}{\theta}{Angular coordinate}{Real variable}{Angle in $[0,\pi]$ with charge coordinate $x=\cos\theta$.}{}{subsec:middle}
+\ReaderSymbol{local:sine}{x}{Charge coordinate}{Real variable}{Argument of the localized polynomial on the rescaled charge interval.}{}{subsec:sine}
+\ReaderSymbol{local:derivative-contacts}{x}{Polynomial argument}{Real variable}{Argument of the extremal derivative test and its angular-speed function.}{}{subsec:derivative-contacts}
+\ReaderAlias{local:derivative-contacts}{x}{x^2}
+\ReaderSymbol{local:polygons}{x}{Integral variable}{Real variable}{Fourier argument of the compactly supported test.}{}{thm:polygon}
+\ReaderAlias{local:polygons}{x}{x^2}
+\ReaderUse{local:windows}{local:polygons}{q}
+\ReaderSymbol{local:polygons}{G}{Fourier transform}{Function}{Fourier transform of the compactly supported dual test on the line.}{}{eq:remainder}
+\ReaderSymbol{local:round}{R}{Principal weight ratio}{Positive real number}{Magnitude of the second principal interpolation weight when the first is normalized to one.}{}{eq:roundmass}
+\ReaderSymbol{local:round}{v_j}{Tail weight magnitude}{Nonnegative real number}{Absolute normalized interpolation weight at rounded contact $b_j$.}{}{eq:roundmass}
+\ReaderSymbol{local:derivative-parity}{f}{Speed defect}{Real function}{The function $1-D/r$ in the full-degree case.}{}{prop:parity}
+\ReaderSymbol{local:derivative-parity}{a}{Critical angle}{Real number}{A critical point of $\cos(a)\sin(ka)$ in $(0,\pi/(2k))$.}{}{prop:parity}
+\ReaderSymbol{local:derivative-parity}{v}{Comparison evaluation point}{Real number}{The sine of the critical angle chosen for exact derivative interpolation.}{}{prop:parity}
+\ReaderSymbol{local:sharp-mean}{e_b}{Tail mass}{Probability}{Mass outside the largest atom in charge sector $b$.}{}{eq:lowersecond}
+\ReaderSymbol{local:tail-shape}{T_n}{Chebyshev polynomial}{Real polynomial}{Chebyshev polynomial of the first kind of degree $n$.}{}{lem:tails}
+\ReaderUse{local:derivative-parity}{local:derivative-contacts}{\alpha}
+\ReaderUse{local:derivative-parity}{local:derivative-contacts}{\beta}
+\ReaderUse{local:derivative-parity}{local:derivative-contacts}{\gamma}
+\ReaderSymbol{sec:laws}{z}{Data string}{Binary string}{String on the active sites, with Hamming weight given by its charge.}{}{thm:laws}
+\ReaderAlias{sec:laws}{z}{z'}
+\ReaderSymbol{sec:laws}{y}{Idle parity string}{Binary string}{String on the additional parity sites, chosen independently conditional on the logical sector.}{}{thm:laws}
+\ReaderAlias{sec:laws}{y}{y'}
+\ReaderSymbol{sec:laws}{q_b}{Slice mixture}{Probability law}{Law of the data string in sector $b$ after selecting a small support in each weight slice.}{}{thm:laws}
+\ReaderAlias{sec:laws}{q_b}{q_0,q_1}
+\ReaderSymbol{sec:laws}{F_{z,y}}{Encoded label}{Auxiliary code state}{Orthogonal code label attached to the pair of data and parity strings.}{}{thm:laws}
+\ReaderSymbol{sec:laws}{D}{Number of marginal coordinates}{Positive integer}{Count of squarefree monomials of degrees zero through $r$ in the active bits.}{}{thm:laws}
+\ReaderSymbol{sec:laws}{a}{Encoded label qubits}{Positive integer}{Number of logical qubits encoded in the auxiliary stabilizer code.}{}{thm:laws}
+\ReaderSymbol{sec:laws}{s}{Auxiliary block length}{Positive integer}{Number of physical qubits in the auxiliary label code, $8(a+d)$.}{}{thm:laws}
+\ReaderSymbol{local:large-atoms}{p}{Bounded test}{Real polynomial}{Polynomial of degree at most $r$ with uniform norm at most one. In the phase bound it is a shifted and contracted Chebyshev test.}{}{eq:phase}
+\ReaderAlias{local:large-atoms}{p}{p'}
+\ReaderSymbol{local:large-atoms}{\alpha}{Maximum contraction scale}{Real number}{$1-\pi/r$, permitting a shifted Chebyshev test to stay on the rescaled interval.}{}{eq:phase}
+\ReaderSymbol{local:large-atoms}{a}{Selected contraction scale}{Real number}{Scale in $[0,\alpha]$ chosen to produce the required phase difference.}{}{eq:phase}
+\ReaderSymbol{local:large-atoms}{z}{Chebyshev zero}{Real number}{Zero of $T_r$ within $\pi/r$ of $\alpha u$.}{}{eq:phase}
+\ReaderSymbol{local:large-atoms}{x}{Charge coordinate}{Real variable}{Argument of the polynomial test on the rescaled charge interval.}{}{eq:phase}
+\ReaderSymbol{local:large-atoms}{\theta}{Chebyshev angle}{Real variable}{Angle whose cosine gives the argument of the Chebyshev polynomial.}{}{eq:phase}
+\ReaderSymbol{sec:osc}{q}{Polygon parameter}{Real number}{Continuous polygon parameter whose large values approach the minimum peak.}{}{thm:osc}
+\ReaderAlias{sec:osc}{q}{q^2,q^4,q^{-1},q^{-2},q^{-3},q^{-4}}
+\ReaderSymbol{sec:osc}{s}{Mean gap}{Real number}{Difference $a-M_q$ between the minimum-peak mean and the polygon mean.}{}{thm:osc}
+\ReaderAlias{sec:osc}{s}{s^2,s^3,s^4}
+\ReaderSymbol{local:coarse}{A}{Damping constant}{Positive real number}{Absolute constant chosen sufficiently large in $\sigma=Aw$.}{}{subsec:coarse}
+\ReaderSymbol{local:coarse}{c}{Disk scale constant}{Positive real number}{A small positive absolute constant. The unprimed constant sets disk radii, and the primed constants enter lower bounds.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{c}{c',c''}
+\ReaderSymbol{local:coarse}{x}{Charge coordinate}{Real variable}{Argument of the rational weight and of the underlying dual polynomial.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{x}{x^2}
+\ReaderSymbol{local:coarse}{\theta}{Angular coordinate}{Real variable}{Angle with $x=\cos\theta$ in the rationally damped test.}{}{subsec:coarse}
+\ReaderSymbol{local:coarse}{\theta_*}{Absolute maximizer}{Angle}{Point at which the absolute value of the rationally damped test attains its maximum.}{}{subsec:coarse}
+\ReaderSymbol{local:coarse}{\delta}{Sine at the maximizer}{Nonnegative real number}{$|\sin\theta_*|$, used to measure separation from the endpoints.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{\delta}{\delta^2}
+\ReaderSymbol{local:coarse}{\Phi}{Argument of the phase factor}{Real function}{Continuous argument of the pole-cancelling factor along the unit circle.}{}{subsec:coarse}
+\ReaderAlias{local:coarse}{\Phi}{\Phi'}
+\ReaderSymbol{local:restore-mean}{u}{Lower rational phase}{Real number}{Fixed rational below the limiting phase used in the convex interpolation.}{}{subsec:restore-mean}
+\ReaderSymbol{local:restore-mean}{v}{Upper rational phase}{Real number}{Fixed rational above the limiting phase used in the convex interpolation.}{}{subsec:restore-mean}
+\ReaderSymbol{local:restore-mean}{\theta}{Limiting phase}{Real number}{Limit of the fractional part of the polygon parameter.}{}{subsec:restore-mean}
+\ReaderSymbol{local:restore-mean}{\theta_N}{Fractional part}{Real number}{The fractional part of $q$ when its integer part is $N$.}{}{subsec:restore-mean}
+\ReaderSymbol{local:correct}{y}{Magnified coordinate}{Real variable}{The real coordinate at which the lifted density and the rescaled sine test are evaluated.}{}{subsec:correct}
+\ReaderSymbol{local:correct}{\xi}{Fourier argument}{Real number}{Frequency used to compare characteristic functions of the sampled and limiting tails.}{}{subsec:correct}
+\ReaderSymbol{local:tail-shape}{n}{Chebyshev degree}{Integer}{Degree chosen at most $r$ with $n/r$ tending to the test frequency.}{}{lem:tails}
+\ReaderSymbol{local:tail-shape}{z}{Chebyshev reference point}{Real number}{Nearest zero or extremum to the contracted argument at the principal charge.}{}{lem:tails}
+\ReaderSymbol{local:tail-shape}{a}{Contraction scale}{Real number}{The factor $1-\pi/n$ in the translated Chebyshev test.}{}{lem:tails}
+\ReaderSymbol{local:variance}{j}{Window index}{Integer}{Integer indexing the window centered at $jq$.}{}{subsec:variance}
+\ReaderAlias{local:variance}{j}{j^4}
+\ReaderSymbol{local:variance}{v}{Fractional position}{Real number}{Fractional part of the center in the limiting window variance argument.}{}{subsec:variance}
+\ReaderSymbol{local:rational-phases}{j}{Cluster index}{Integer}{Index of a frequency cluster centered at $jq$.}{}{subsec:rational-phases}
+\ReaderUse{local:derivative-parity}{local:derivative-contacts}{x}
+\ReaderUse{local:polygons}{local:windows}{k}
+\ReaderUse{sec:frontier}{sec:endpoint}{m}
+\ReaderUse{sec:frontier}{sec:endpoint}{\rho}
+\ReaderSymbol{sec:endpoint}{E}{Local error operator}{Operator}{Operator supported on fewer than $d$ physical sites in the distance condition.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{H_i}{Local generator}{Hermitian operator}{Term of the generator acting on physical site $i$, where $i$ is a site index in this notation.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{\phi}{Common endpoint phase}{Real number}{Scalar phase allowed in the logical Pauli endpoint condition.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{\lambda_{\max}}{Largest eigenvalue}{Real number}{Largest eigenvalue in the full physical spectrum of $H$.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{\lambda_{\min}}{Smallest eigenvalue}{Real number}{Smallest eigenvalue in the full physical spectrum of $H$.}{}{sec:endpoint}
+\ReaderSymbol{thm:mean}{u}{Evaluation point}{Real number}{Point of the interval at which the derivative norm is evaluated.}{}{thm:mean}
+\ReaderSymbol{thm:mean}{p}{Real polynomial}{Degree-at-most-$r$ polynomial}{Polynomial of uniform norm at most one in the definition of the derivative norm.}{}{thm:mean}
+\ReaderAlias{thm:mean}{p}{p'}
+\ReaderSymbol{local:small}{n}{Reed–Muller length}{Positive integer}{The length $2^k-1$ of the distance-three example.}{}{prop:small}
+\ReaderSymbol{local:small}{k}{Reed–Muller parameter}{Integer}{Exponent specifying the length of the Reed–Muller example.}{}{prop:small}
+\ReaderSymbol{sec:frontier}{s}{Mean excess}{Nonnegative real number}{Difference between the mean budget and one in the minimum-mean expansion.}{}{prop:product}
+\ReaderAlias{sec:frontier}{s}{s^3,s^{3/2}}
+\ReaderSymbol{sec:frontier}{\theta}{Support angle}{Real number}{Positive angle in the symmetric two-point support required by equality in the product bound.}{}{prop:product}
+\ReaderSymbol{sec:frontier}{q}{Denominator}{Positive integer}{Reduced denominator of the two-point support angle expressed as a rational multiple of pi.}{}{prop:product}
+\ReaderSymbol{local:coarse}{p}{Dual polynomial}{Real polynomial}{The feasible dual polynomial before rational endpoint damping.}{}{subsec:coarse}
+\ReaderSymbol{local:round}{l}{Angular gap count}{Integer}{Number of contact gaps from an interior contact to the nearer endpoint.}{}{eq:roundmass}
+\ReaderSymbol{local:restore-mean}{x}{Local mean coordinate}{Real variable}{Scaled displacement from an integer-contact mean in the curvature statement.}{}{subsec:restore-mean}
+\ReaderAlias{local:restore-mean}{x}{x^2}
+\ReaderSymbol{local:restore-mean}{k}{Fourier frequency}{Integer}{Integer frequency of the constructed circle probability.}{}{subsec:restore-mean}
+\ReaderSymbol{local:tail-shape}{\epsilon}{Contraction margin}{Positive real number}{Margin from the localized sine test used before taking the tail cutoff to infinity.}{}{lem:tails}
+\ReaderSymbol{local:interpolate}{c_k}{Circle cosine coefficient}{Real number}{Cosine coefficient of the circle measure, interpolated by the transform of the lifted density.}{}{eq:reproduce}
+\ReaderAlias{local:interpolate}{c_k}{c_0,c_1,c_n}
+\ReaderSymbol{sec:circle}{\lambda}{Fourier frequency}{Real number}{Frequency tested by the Fourier transform of a charge law on the rescaled grid.}{}{eq:peaklin}
+\ReaderSymbol{sec:circle}{x}{Rescaled charge coordinate}{Real variable}{Integration variable on the rescaled charge grid.}{}{eq:peaklin}
+\ReaderAlias{sec:circle}{x}{x^2}
+\ReaderSymbol{sec:osc}{t}{Rounding argument}{Real number}{Real number whose fractional part determines the rounding variance.}{}{thm:osc}
+\ReaderUse{local:round}{local:derivative-contacts}{Q}
+\ReaderUse{local:coarse}{local:dual}{\tau}
+\ReaderUse{local:correct}{local:interpolate}{C}
+\ReaderSymbol{local:rational-phases}{P_h}{Rescaled grid weight}{Function}{The trigonometric expression for $p$ times the sample weight in residue class $h$.}{}{subsec:rational-phases}
+\ReaderSymbol{local:rational-phases}{F_b}{Fejér kernel}{Trigonometric polynomial}{Normalized squared sum of the first $b$ Fourier modes.}{}{subsec:rational-phases}
+\ReaderSymbol{local:rational-phases}{d}{Shifted sample residue}{Integer}{Residue of $r^{-1}h$ modulo $b$, selected between zero and $b-1$.}{}{subsec:rational-phases}
+\ReaderSymbol{local:rational-phases}{R}{Modular inverse}{Integer}{Inverse of $b$ modulo $p$ in the comparison with the periodic Turán samples.}{}{subsec:rational-phases}
+\ReaderSymbol{local:restore-mean}{M}{Mean budget}{Real number}{The mean budget of the constructed pair or the local mean budget in the curvature statement.}{}{cor:curvature}
+\ReaderSymbol{local:restore-mean}{N}{Integer contact index}{Integer}{Integer part of $q$ in the interpolation, and the base integer contact in the curvature statement.}{}{cor:curvature}
+\ReaderSymbol{local:restore-mean}{\zeta}{Riemann zeta function}{Function}{The function evaluated at three in the distributional curvature formula.}{}{cor:curvature}
+\ReaderSymbol{local:restore-mean}{\delta_{r/b}}{Rational atom}{Point mass}{Unit point mass at the reduced rational $r/b$.}{}{cor:curvature}
+\ReaderSymbol{local:restore-mean}{\delta_{\ell/j}}{Periodic atom}{Point mass}{Unit point mass at the rational position $\ell/j$.}{}{cor:curvature}
+\ReaderSymbol{local:restore-mean}{\ell}{Atom index}{Integer}{Index of the point masses in the second derivative of the periodic rounding variance.}{}{cor:curvature}
+\ReaderSymbol{local:coarse}{k}{Half degree}{Integer}{The integer in the even-degree case $r=2k$.}{}{subsec:coarse}
+\ReaderSymbol{local:coarse}{T}{Scaled interval radius}{Real number}{Radius parameter in the interval $|x|\le T/r$ for the localized estimates.}{}{subsec:coarse}
+\ReaderSymbol{local:derivative-contacts}{z}{Chebyshev zero}{Real number}{Zero used in the contracted derivative test near the point of evaluation.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{c}{Factorization constant}{Nonzero real number}{Constant factor in the factorization of the derivative by its zeros.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{j}{Contact index}{Integer}{Index of a contact in the ordered nodal formula.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{i}{Contact index}{Integer}{Another index of a contact in the spacing bound.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:middle}{z}{Chebyshev zero}{Real number}{Zero used when selecting the test near the center.}{}{subsec:middle}
+\ReaderSymbol{local:polygons}{j}{Polygon grid index}{Integer}{Index of a grid point $j\pi/q$ for an integer polygon.}{}{eq:remainder}
+\ReaderSymbol{local:polygons}{z}{Sinc argument}{Real variable}{Argument of the function defined by $\sin(z)/z$.}{}{eq:remainder}
+\ReaderSymbol{local:polygons}{\delta_0}{Atom at zero}{Point mass}{Unit mass at zero, used in normalizing the circle probability.}{}{eq:remainder}
+\ReaderSymbol{local:certified}{\ell}{Fourier lag}{Integer}{Lag of the correlation of the sine weights, pooled modulo the grid size.}{}{prop:cert}
+\ReaderSymbol{local:certified}{\mathbb E}{Conditional expectation}{Operator}{Expectation over grid points under the probabilities assigned to the original point $y$.}{}{prop:cert}
+\ReaderSymbol{sec:laws}{k}{Marginal order}{Integer}{Number of distinct bits in a product defining a local marginal.}{}{thm:laws}
+\ReaderSymbol{sec:laws}{\delta_{z,z'}}{Equality indicator}{Kronecker delta}{One when the two data strings agree and zero otherwise.}{}{thm:laws}
+\ReaderSymbol{sec:laws}{\delta_{y,y'}}{Equality indicator}{Kronecker delta}{One when the two parity strings agree and zero otherwise.}{}{thm:laws}
+\ReaderSymbol{thm:osc}{x}{Phase argument}{Real number}{Argument of the periodic fourth-order coefficient.}{}{thm:osc}
+\ReaderSymbol{thm:osc}{j}{Fourier-window index}{Positive integer}{Index running through the positive multiples of the phase in the correction series.}{}{thm:osc}
+\ReaderSymbol{local:interpolate}{i}{Imaginary unit}{Complex constant}{The number with square minus one in the Fourier phase.}{}{eq:reproduce}
+\ReaderSymbol{local:interpolate}{e}{Natural exponential base}{Real constant}{Base of the exponential in the Fourier tests.}{}{eq:reproduce}
+\ReaderUse{local:windows}{local:interpolate}{i}
+\ReaderUse{local:centres}{local:interpolate}{i}
+\ReaderUse{local:coarse}{local:interpolate}{i}
+\ReaderUse{local:polygons}{local:interpolate}{i}
+\ReaderUse{local:certified}{local:interpolate}{i}
+\ReaderUse{local:tail-shape}{local:interpolate}{i}
+\ReaderUse{local:windows}{local:interpolate}{e}
+\ReaderUse{local:centres}{local:interpolate}{e}
+\ReaderUse{local:polygons}{local:interpolate}{e}
+\ReaderUse{local:certified}{local:interpolate}{e}
+\ReaderUse{local:rational-phases}{local:interpolate}{e}
+\ReaderUse{sec:circle}{local:interpolate}{e}
+\ReaderUse{sec:endpoint}{local:interpolate}{e}
+\ReaderUse{local:round}{local:derivative-contacts}{\lambda_j}
+\ReaderUse{local:round}{local:derivative-contacts}{j}
+\ReaderUse{local:round}{local:derivative-contacts}{x}
+\ReaderUse{local:windows}{local:polygons}{\mu}
+\ReaderUse{local:restore-mean}{local:polygons}{\mu}
+\ReaderUse{local:restore-mean}{local:rational-phases}{p}
+\ReaderUse{local:restore-mean}{local:rational-phases}{U_j}
+\ReaderUse{local:restore-mean}{local:rational-phases}{k_j}
+\ReaderUse{local:polygons}{sec:endpoint}{y}
+\ReaderUse{sec:frontier}{sec:endpoint}{y}
+\ReaderUse{sec:circle}{sec:endpoint}{t}
+\ReaderUse{local:centres}{local:windows}{k}
+\ReaderUse{local:variance}{local:windows}{k}
+\ReaderUse{sec:endpoint}{local:interpolate}{i}
+\ReaderUse{local:middle}{local:large-atoms}{\alpha}
+\ReaderUse{local:coarse}{local:interpolate}{e}
+\ReaderUse{local:certified}{sec:endpoint}{k}
+\ReaderSymbol{local:optima}{y}{Circle coordinate}{Angle modulo pi}{Coordinate of the measure in the sine and cosine tests.}{}{eq:sine}
+\ReaderSymbol{local:optima}{\delta_{\pi/2}}{Mean-optimal measure}{Unit point mass}{Unit mass at the unique point of the circle where the sine magnitude is one.}{}{eq:sine}
+\ReaderSymbol{local:correct}{C_0}{Damping constant}{Positive real number}{Fixed constant controlling the power of the endpoint damping factor in the rescaled moment correction.}{}{subsec:correct}
+\ReaderSymbol{local:middle}{c}{Principal charge separation from zero}{Positive real number}{Fixed lower bound on the absolute location of the first largest atom along a subsequence in the contradiction argument.}{}{cor:large}
+\ReaderSymbol{local:tail-shape}{l}{Localized cutoff order}{Odd integer}{Order chosen nearest to $r/\sqrt T$ in the tightness argument.}{}{lem:tails}
+\ReaderSymbol{local:tail-shape}{\delta_{y_j}}{Tail atom}{Unit point mass}{Unit point mass at the limiting tail position $y_j$.}{}{lem:tails}
+\ReaderSymbol{local:sharp-mean}{e_0}{First tail mass}{Probability}{Mass outside the selected largest atom in the first sector.}{}{eq:lowersecond}
+\ReaderSymbol{local:sharp-mean}{e_1}{Second tail mass}{Probability}{Mass outside the selected largest atom in the second sector.}{}{eq:lowersecond}
+\ReaderSymbol{local:restore-mean}{M_N}{Smooth polygon mean}{Real number}{The value of the smooth mean parametrization at the indicated parameter. At integer $N$ it is the mean for the $N$-vertex optimizer.}{}{cor:curvature}
+\ReaderAlias{local:restore-mean}{M_N}{M_{N+u},M_{N+v}}
+\ReaderSymbol{local:restore-mean}{M'_q}{Polygon mean derivative}{Real number}{Derivative of the polygon mean $M_q$ with respect to its real parameter.}{}{subsec:restore-mean}
+\ReaderSymbol{local:polygons}{p}{Reduced numerator}{Positive integer}{Numerator of the polygon parameter when it is rational.}{}{thm:polygon}
+\ReaderSymbol{local:polygons}{b}{Reduced denominator}{Positive integer}{Denominator of the polygon parameter when it is rational.}{}{thm:polygon}
+\ReaderSymbol{local:rational-phases}{f_{b,p}}{Turán extremal polynomial}{Trigonometric polynomial}{Periodic extremal polynomial whose permuted samples give the desired grid frequencies and zeros.}{}{subsec:rational-phases}
+\ReaderSymbol{local:rational-phases}{C^2}{Twice differentiable convergence}{Function space}{Convergence of the functions and their first two derivatives on compact sets.}{}{subsec:rational-phases}
+\ReaderSymbol{local:windows}{v}{Kernel index}{Integer}{Summation index in the finite exponential sum defining the Fejér kernel.}{}{eq:windows}
+\ReaderSymbol{local:derivative-contacts}{b}{Sole endpoint}{Real number}{The only endpoint in the hypothetical contact set whose exclusion leads to the contradiction.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{\theta}{Contact angle}{Angle}{Angular coordinate of a charge point under $x=\cos\theta$.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:derivative-contacts}{c_0}{Spacing constant}{Positive real number}{Absolute constant in the lower bound on the gaps between contact points.}{}{subsec:derivative-contacts}
+\ReaderSymbol{local:coarse}{a}{Pole index}{Real number}{One of the two real pole parameters $b$ and $-b$ in the phase derivative.}{}{subsec:coarse}
+\ReaderSymbol{local:dual}{i}{Even node index}{Integer}{Index of the left node of the selected adjacent pair.}{}{eq:dual}
+\ReaderSymbol{local:finite-mean}{i}{Support index}{Integer}{Index of the vertex-support charge whose signed mass is being computed.}{}{prop:edges}
+\ReaderSymbol{local:feasibility}{i}{Charge index}{Integer}{First charge of a pair in the sector expansion of the peak leakage.}{}{subsec:feasibility}
+\ReaderSymbol{local:feasibility}{i^d}{Parity phase}{Complex number}{The distance-dependent power of the imaginary unit in the threshold sector amplitudes.}{}{subsec:feasibility}
+\ReaderSymbol{local:small}{\kappa_2}{Degree-two derivative norm}{Real number}{The minimized derivative norm with degree bound two.}{}{prop:small}
+\ReaderSymbol{sec:frontier}{c_1}{First cosine coefficient}{Real number}{Cosine coefficient at frequency one in the circle measure problem.}{}{prop:product}
+\ReaderSymbol{sec:circle}{j}{Charge index}{Integer}{Index of a charge node in the collision sum.}{}{eq:meanlin}
+\ReaderSymbol{sec:endpoint}{\mathbb R}{Real numbers}{Set}{The real line, quotiented by the integer multiples of pi for the circle formulation.}{}{eq:circle}
+\ReaderUse{sec:laws}{local:interpolate}{e}
+\ReaderUse{sec:laws}{local:interpolate}{i}
+\ReaderUse{sec:circle}{local:interpolate}{i}
+\ReaderUse{local:derivative-parity}{sec:endpoint}{L}
+\ReaderUse{local:derivative-contacts}{sec:cost}{T_r}
+\ReaderAlias{local:dual}{p}{p_\infty}
+\ReaderSymbol{sec:circle}{\mu_b}{Reordered charge law}{Probability law}{Law in sector $b$ after ordering by the principal charge locations. The reordered labels need not be the original charge parities.}{}{eq:meanlin}
+\ReaderAlias{sec:circle}{\mu_b}{\mu_0,\mu_1}
+\ReaderSymbol{sec:circle}{b}{Reordered sector}{Binary index}{Index of a charge law in left-to-right order of its largest atom.}{}{eq:meanlin}
+\ReaderUse{local:windows}{local:polygons}{t}
+\ReaderUse{local:restore-mean}{sec:osc}{q}
+\ReaderSymbol{local:restore-mean}{r}{Phase numerator}{Integer}{Numerator in the rational phase. It is fixed with $1\le r<b$ in the rational construction and ranges over all reduced integer numerators in the curvature sum.}{}{cor:curvature}
+\ReaderSymbol{local:restore-mean}{b}{Phase denominator}{Positive integer}{Denominator of the reduced phase, fixed in the rational construction and summed over all positive integers in the curvature formula.}{}{cor:curvature}
+\ReaderSymbol{proof-thm:laws}{i}{Physical site index}{Integer}{Index of a projector acting on one of the original data bits.}{}{thm:laws}
+\ReaderSymbol{proof-thm:laws}{x}{Relative distance}{Positive real number}{The ratio $d/s$ in the estimate for the number of low-weight Pauli vectors.}{}{thm:laws}
+\ReaderSymbol{local:small}{x}{Charge test coordinate}{Real variable}{Argument of the linear or quadratic test on the charge grid.}{}{eq:tail}
+\ReaderSymbol{sec:laws}{Z}{Pauli Z}{Operator}{On a physical idle bit this is a one-site Pauli operator. Restricted to the code, their product realizes the logical Pauli Z.}{}{thm:laws}
+\ReaderSymbol{local:sharp-mean}{e}{Larger tail mass}{Probability}{Maximum of the two tail masses $e_0$ and $e_1$.}{}{eq:lowersecond}
+\ReaderAlias{local:sharp-mean}{e}{e^2}
+\ReaderSymbol{local:sharp-mean}{p}{Midpoint derivative test}{Real polynomial}{Uniform-norm-one polynomial maximizing the derivative at the midpoint of the principal charges.}{}{eq:lowersecond}
+\ReaderSymbol{local:sharp-mean}{D}{Polynomial increment}{Real number}{The difference $p(v)-p(u)$ between the values at the principal charges.}{}{eq:lowersecond}
+\ReaderUse{local:sharp-mean}{local:tail-shape}{u}
+\ReaderUse{local:sharp-mean}{local:tail-shape}{v}
+\ReaderUse{local:tail-shape}{local:interpolate}{e}
+\ReaderSymbol{local:sharp-mean}{j}{Derivative order}{Positive integer}{Order of differentiation in the interior bound on the first three derivatives.}{}{eq:lowersecond}
+
+% Opening section and main results.
+\ReaderSymbol{sec:endpoint}{dt}{Time differential}{Integration element}{Integration over gate time $t$ from zero to one keeps the input fixed.}{}{sec:endpoint}
+\ReaderSymbol{thm:budgets}{\mathbb Z}{Integers}{Set}{The subgroup $\pi\mathbb Z$ consists of integer multiples of $\pi$. Angles on the circle are taken modulo this subgroup.}{}{thm:budgets}
+\ReaderSymbol{thm:laws}{i}{Imaginary unit}{Complex number}{The imaginary unit in the evolution operator $e^{-itH}$, with $i^2=-1$.}{}{thm:laws}
+\ReaderSymbol{thm:osc}{t}{Argument of the rounding variance}{Real number}{The fractional part of $t$ determines the variance $V_0(t)$ of rounding to adjacent integers while preserving the mean.}{}{thm:osc}

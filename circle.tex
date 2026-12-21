@@ -1,4 +1,5 @@
 \section{From charge laws to a circle and back}\label{sec:circle}
+\ReaderPartOf{thm:budgets}
 
 We prove Theorem~\ref{thm:budgets}. Write \(u_0=u<u_1=v\) for
 largest atoms of the two laws in left-to-right order, relabelling
@@ -16,7 +17,8 @@ All these frequencies count towards the peak. Differences of
 locations in a sector lie in \(2h\mathbb Z\), and the gate sweeps
 a full period with \(\lambda=\pi t/h\).
 
-\subsection{Forcing a sine moment}
+\subsection{Forcing a sine moment}\label{subsec:sine}
+\ReaderScope{local:sine}{Forcing a sine moment}%
 
 Fix \(0<\epsilon<1/4\) and put \(a=1-2\epsilon\). We need a
 polynomial which oscillates like a sine near \(u\), with negligible
@@ -52,7 +54,9 @@ every cosine deficit by \(K+o(1)\). Take weak limits first along
 a subsequence and then as \(\epsilon\downarrow0\). The sine integral
 is at least one. Scaling down to equality gives~\eqref{eq:circle}.
 
-\subsection{Interpolating all test times}
+\ReaderScopeEnd%
+\subsection{Interpolating all test times}\label{subsec:interpolate}
+\ReaderScope{local:interpolate}{Interpolating all test times}%
 
 Conversely, remove any atom of \(\rho\) at zero. This preserves the
 sine integral and all deficits. Now \(K\ge m\), since the averages
@@ -93,7 +97,9 @@ One may use Fej\'er sums of the multiplier and dominated convergence,
 since the sums are uniformly bounded by \(\norm R_\infty\).
 Oddness handles cosine tests and negative frequencies.
 
-\subsection{Exact moment correction on the physical grid}
+\ReaderScopeEnd%
+\subsection{Exact moment correction on the physical grid}\label{subsec:correct}
+\ReaderScope{local:correct}{Exact moment correction on the physical grid}%
 
 Use the central adjacent nodes of~\eqref{eq:dual}, in even, odd
 order. Here \(s=r+2m_0\) with \(m_0=\lceil C_0rw\rceil\) the
@@ -152,7 +158,9 @@ Take the joint limit, then let \(T\) grow and remove smoothing
 by diagonal choice. Theorem~\ref{thm:laws} realizes the resulting
 laws, completing the converse.
 
-\subsection{Why the optima differ}
+\ReaderScopeEnd%
+\subsection{Why the optima differ}\label{subsec:optima}
+\ReaderScope{local:optima}{Why the optima differ}%
 
 Termwise integration for the Fourier coefficients gives the
 absolutely convergent series
@@ -168,6 +176,9 @@ forces \(\rho=\delta_{\pi/2}\), with largest deficit two.
 The sequence statements follow by applying necessity to subsequences,
 using \(P\le P_{\max}\le2P\). This proves Theorem~\ref{thm:budgets}.
 
+\ReaderScopeEnd%
+\proves{thm:budgets}\uses{thm:laws, cor:large}
+\ReaderFigure{The minimum-mean deficits alternate between two and zero. The minimum-peak deficits are constant at pi over two.}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=.49cm,y=1.25cm]
@@ -192,4 +203,5 @@ frequencies in~\eqref{eq:sine} coincide. After deleting mass at
 zero, only the uniform measure keeps every deficit at that
 average, shown dashed.}
 \label{fig:deficits}
+\ReaderPlate{3}\ReaderInteractive{extremes}
 \end{figure}

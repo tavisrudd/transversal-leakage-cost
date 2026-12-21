@@ -28,7 +28,8 @@ The gaps between consecutive odd-denominator mean budgets near
 costs \(O(s^3)\).
 \end{proof}
 
-\subsection{Regular polygons and the real parameter between them}
+\subsection{Regular polygons and the real parameter between them}\label{subsec:polygons}
+\ReaderScope{local:polygons}{Regular polygons and the real parameter between them}%
 
 For real \(q\ge2\) put
 \[
@@ -42,7 +43,7 @@ differentiation and \(\sin x\ge x-x^3/6>x(1-x/\pi)\) for
 We have \(K_*(M_q)\ge K_0(q)\), with equality exactly at integers.
 At integer \(q\) the unique optimizer places mass \(\tan\alpha\)
 at each nonzero point \(j\pi/q\) of the regular grid.
-\end{theorem}
+\end{theorem}\ReaderPlate{4}
 \begin{proof}
 The same test will locate all the contacts and measure how far
 an optimizer falls short between them. Take any attainable pair in the frontier range \(1\le M\le a\).
@@ -91,7 +92,9 @@ are \(K_0(q)\) except at multiples of \(q\), where they vanish.
 The last remainder forces \(m=M\) and no original atom at zero.
 \end{proof}
 
-\subsection{Certified bounds between contacts}
+\ReaderScopeEnd%
+\subsection{Certified bounds between contacts}\label{subsec:certified}
+\ReaderScope{local:certified}{Certified bounds between contacts}%
 
 \begin{proposition}\label{prop:cert}
 For even \(q\ge4\) let \(K^{[q]}(M)\) minimize \(K\) in the same measure problem restricted to the \(q\)-point grid \(j\pi/q\). This is an ordinary linear program with algebraic grid data, \(q\) nonnegative weights, the two integral constraints and just \(q-1\) Fourier inequalities. Let \(\sigma_q=(1+\cos(\pi/q))/2\). Then uniformly for \(1\le M\le\pi/2\),
@@ -130,3 +133,4 @@ Pooling~\eqref{eq:sine} by residues, the deficits at multiples of
 constraint. Hence \(K^{[q]}(M)=K_0(q)\) for \(M\ge M_q\), giving
 an error asymptotic to \(\pi^3/(24q^2)\) at \(M=a\).
 \end{proof}
+\ReaderScopeEnd%

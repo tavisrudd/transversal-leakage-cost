@@ -12,6 +12,7 @@
 \newcommand{\ket}[1]{\lvert#1\rangle}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\C}{\mathbb C}
+\input{reader-annotations}
 \title{Sharp Mean Leakage Costs for Transversal Logical Gates}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -21,7 +22,7 @@
 A fixed sum of one-site Hamiltonians implements a logical Pauli \(Z\) in unit time. How small can the mean leakage be under a bound on its peak? We optimize over codes of distance at least \(d\) and generators of half spectral width at most \(L\). As \(d\) and \(L/d\) tend to infinity, the minimum worst-input mean is asymptotic to \(\pi d/L\). Achieving it forces a peak twice as large. Minimizing the peak instead makes both costs asymptotic to \(\pi^2d/(2L)\). We prove that the full limiting tradeoff is a linear optimization problem for measures on a circle. Its boundary touches a smooth lower bound at every regular polygon and has a periodic fourth-order correction near the minimum peak. We also determine the second term of the minimum mean uniformly over the relative growth rates.
 \end{abstract}
 
-\section{The cost of an exact endpoint}
+\section{The cost of an exact endpoint}\label{sec:endpoint}
 
 A transversal rotation can return a state to its code at the end of
 a gate even if the state spends most of the intervening time outside.
@@ -76,7 +77,7 @@ The least mean budget is \(1\) and the least peak budget is
  P_{\max}/w\to\pi/2\ \Longrightarrow\ P/w\to\pi/2.
 \]
 These assertions also hold at distance exactly \(d\).
-\end{theorem}
+\end{theorem}\ReaderPlate{2}
 
 At the minimum mean the measure must put its entire mass where
 \(|\sin y|=1\). At the minimum peak it must spread uniformly
@@ -97,7 +98,7 @@ where the polynomials are real and the norm is on \([-1,1]\).
 For fixed \(d\) and \(L\to\infty\),
 \(A_d(L)=\pi\kappa_r/L+O_d(L^{-2})\).
 Both formulas hold also at distance exactly \(d\).
-\end{theorem}
+\end{theorem}\ReaderPlate{6}
 
 The difference between \(\kappa_r\) and \(r\) matters when the
 grid is very fine. Even an error of order one in the derivative

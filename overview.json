@@ -1,0 +1,55 @@
+{
+  "context": "How much [leakage](term:leakage) must a fixed sum of one-site Hamiltonians incur on its way to an exact logical Pauli Z? Earlier spectral residue constraints imply the feasibility threshold. Here the normalized mean and peak costs in the joint limit of large distance and large width per unit distance are characterized by a linear optimization problem on a circle.",
+  "results": [
+    [
+      "thm:budgets",
+      "Joint mean and peak budgets in the limit."
+    ],
+    [
+      "thm:laws",
+      "Which pairs of charge laws can be realized."
+    ],
+    [
+      "thm:polygon",
+      "Where regular polygons meet the smooth lower bound."
+    ],
+    [
+      "thm:osc",
+      "The fourth-order correction near the minimum peak."
+    ],
+    [
+      "thm:mean",
+      "The second term of the minimum mean, uniformly in the joint limit."
+    ]
+  ],
+  "guides": [
+    {
+      "pdf": "visual_proof/leakage.pdf",
+      "text": "Visual companion"
+    }
+  ],
+  "matters": [
+    "At minimum mean, the peak is twice the mean. At minimum peak, the two costs agree. The [joint budget theorem](result:thm:budgets) gives both comparisons on the same scale.",
+    "Compare the [cosine deficits](term:cosine-deficit) of the two optimal measures in [Figure 1](result:fig:deficits)."
+  ],
+  "terms": {
+    "leakage": {
+      "title": "Leakage",
+      "text": "The probability of failing a test for membership in the code at a given gate time, with no earlier measurement.",
+      "pictures": [],
+      "more": {
+        "text": "Joint budgets",
+        "url": "https://tavisrudd.github.io/math-papers-summary/paper/transversal-leakage-cost/read/#thm:budgets"
+      }
+    },
+    "cosine-deficit": {
+      "title": "Cosine deficit",
+      "text": "For a circle measure of mass \\(m\\), the deficit at frequency \\(k\\) is \\(m-c_k\\), where \\(c_k\\) is the integral of \\(\\cos(2ky)\\) against that measure. Every deficit must fit under the peak budget.",
+      "pictures": [],
+      "more": {
+        "text": "Joint budgets",
+        "url": "https://tavisrudd.github.io/math-papers-summary/paper/transversal-leakage-cost/read/#thm:budgets"
+      }
+    }
+  }
+}
