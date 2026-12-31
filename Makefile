@@ -3,8 +3,9 @@ export FORCE_SOURCE_DATE = 1
 SHELL := /bin/bash
 .PHONY: check update typeset
 
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
 check update:
-	nix develop 'path:.#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
+	nix develop 'path:./toolchain#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
 
 typeset:
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
@@ -20,7 +21,7 @@ typeset:
 
 .PHONY: guide-check guide-update guide-render
 guide-check guide-update:
-	nix develop 'path:.#manuscript-pdf' --command $(MAKE) guide-render ACTION=$@
+	nix develop 'path:./toolchain#manuscript-pdf' --command $(MAKE) guide-render ACTION=$@
 
 guide-render:
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \

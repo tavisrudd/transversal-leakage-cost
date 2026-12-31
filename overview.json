@@ -1,55 +1,65 @@
 {
-  "context": "How much [leakage](term:leakage) must a fixed sum of one-site Hamiltonians incur on its way to an exact logical Pauli Z? Earlier spectral residue constraints imply the feasibility threshold. Here the normalized mean and peak costs in the joint limit of large distance and large width per unit distance are characterized by a linear optimization problem on a circle.",
-  "results": [
-    [
-      "thm:budgets",
-      "Joint mean and peak budgets in the limit."
-    ],
-    [
-      "thm:laws",
-      "Which pairs of charge laws can be realized."
-    ],
-    [
-      "thm:polygon",
-      "Where regular polygons meet the smooth lower bound."
-    ],
-    [
-      "thm:osc",
-      "The fourth-order correction near the minimum peak."
-    ],
-    [
-      "thm:mean",
-      "The second term of the minimum mean, uniformly in the joint limit."
-    ]
+ "context": "A gate that acts on each site of a quantum code separately can end inside the code and still spend most of its time outside. The chance that a test finds it outside is its [leakage](term:leakage). How small can the mean leakage be when the peak is limited? For gates that carry out the logical Pauli \\(Z\\), a bound of [Ehara and Haruna](source:eh) already implies how strong the Hamiltonian must at least be, and this strength is enough. This paper finds the best tradeoff between mean and peak for a fixed sum of one-site Hamiltonians, in the limit where code distance and strength per unit of distance both grow. The answer is a linear optimization problem for measures on a circle.",
+ "figure": {
+  "title": "Two optimal gates, two patterns",
+  "text": "In the limit a gate is described by a measure on a circle. The bars are its [cosine deficits](term:cosine-deficit), one for each frequency \\(k\\), and the tallest sets the peak. Compare the gate with the smallest mean and the gate with the smallest peak."
+ },
+ "results": [
+  [
+   "thm:budgets",
+   "Which limits on the mean and on the peak can be met together when the distance and the strength per unit of distance grow."
   ],
-  "guides": [
-    {
-      "pdf": "visual_proof/leakage.pdf",
-      "text": "Visual companion"
-    }
-  ],
-  "matters": [
-    "At minimum mean, the peak is twice the mean. At minimum peak, the two costs agree. The [joint budget theorem](result:thm:budgets) gives both comparisons on the same scale.",
-    "Compare the [cosine deficits](term:cosine-deficit) of the two optimal measures in [Figure 1](result:fig:deficits)."
-  ],
-  "terms": {
-    "leakage": {
-      "title": "Leakage",
-      "text": "The probability of failing a test for membership in the code at a given gate time, with no earlier measurement.",
-      "pictures": [],
-      "more": {
-        "text": "Joint budgets",
-        "url": "https://tavisrudd.github.io/math-papers-summary/paper/transversal-leakage-cost/read/#thm:budgets"
-      }
-    },
-    "cosine-deficit": {
-      "title": "Cosine deficit",
-      "text": "For a circle measure of mass \\(m\\), the deficit at frequency \\(k\\) is \\(m-c_k\\), where \\(c_k\\) is the integral of \\(\\cos(2ky)\\) against that measure. Every deficit must fit under the peak budget.",
-      "pictures": [],
-      "more": {
-        "text": "Joint budgets",
-        "url": "https://tavisrudd.github.io/math-papers-summary/paper/transversal-leakage-cost/read/#thm:budgets"
-      }
-    }
+  [
+   "thm:mean",
+   "The smallest mean leakage to second order in the same limit, whatever the relative rate of growth."
+  ]
+ ],
+ "guides": [
+  {
+   "pdf": "visual_proof/leakage.pdf",
+   "text": "Visual companion"
   }
+ ],
+ "matters": [
+  "If the test falls at a random moment, the mean leakage decides how often it fails. If an adversary picks the moment, the peak does. In the limit no gate is best for both, so neither number is enough to judge a design.",
+  "Limits say little about small codes. For distances two and three the paper therefore gives the [exact minimum mean](result:prop:small) at every strength, and for larger distances [a finite computation](result:prop:edges)."
+ ],
+ "terms": {
+  "leakage": {
+   "title": "Leakage",
+   "text": "The probability that a test at a given moment of the gate finds the state outside the code, when no earlier test was made. The mean is an average over the time of the gate. The peak is the largest value at any time. Both are taken for the worst input.",
+   "pictures": [],
+   "more": {
+    "text": "Section 1 in the paper",
+    "url": "https://tavisrudd.github.io/transversal-leakage-cost/main.pdf#page=1"
+   }
+  },
+  "cosine-deficit": {
+   "title": "Cosine deficit",
+   "text": "For a measure of mass \\(m\\) on the circle, the deficit at frequency \\(k\\) is \\(m-c_k\\), where \\(c_k\\) is the integral of \\(\\cos(2ky)\\). The measure is even and scaled so that the integral of \\(|\\sin y|\\) is one. The mass \\(m\\) must fit under the budget for the mean, and every deficit under the budget for the peak.",
+   "pictures": [],
+   "more": {
+    "text": "Theorem 1.1 in the paper",
+    "url": "https://tavisrudd.github.io/transversal-leakage-cost/main.pdf#page=2"
+   }
+  }
+ },
+ "sources": {
+  "eh": {
+   "url": "https://arxiv.org/abs/2612.16341v1",
+   "title": "Structure theorem and angle bound for transversal gates of quantum codes",
+   "citation": "K. Ehara and J. Haruna, arXiv:2612.16341v1 (2026)",
+   "text": "They bound the total rotation angle of a transversal diagonal gate from below by its logical phase difference and the diagonal distance of the code."
+  }
+ },
+ "related": [
+  {
+   "paper": "transversal-survival",
+   "relation": "There the gate may follow any continuous path of products on fixed blocks, and a common moment of very small survival is found for all inputs."
+  },
+  {
+   "paper": "local-circuit-traversal",
+   "relation": "The same kind of cost for circuits made of separate gates, whose outside probability is counted after each gate."
+  }
+ ]
 }

@@ -92,7 +92,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Sharp Mean Leakage Costs for Transversal Logical Gates*, December 2026.
+Tavis Rudd, *Sharp Mean Leakage Costs for Transversal Logical Gates*, December 2026, DOI [10.5281/zenodo.25219786](https://doi.org/10.5281/zenodo.25219786).
 
 ## License
 

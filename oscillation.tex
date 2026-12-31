@@ -20,7 +20,7 @@ Uniformly as real \(q\to\infty\),
 \]
 In particular \(K_*(a-s)\) has the expansion above through order
 three and no fourth Taylor coefficient.
-\end{theorem}\ReaderPlate{5}
+\end{theorem}\ReaderPlate{5}\ReaderCites{ivanov}
 
 The nonnegative remainders in~\eqref{eq:remainder} force Fourier
 mass near multiples of \(q\). We first show that each cluster has
@@ -30,6 +30,7 @@ neighbouring integers. The difficulty is to attain all those
 bounds at once while keeping the measure positive.
 
 \subsection{Mass near the multiples}\label{subsec:windows}
+\ReaderPartOf{thm:osc}
 \ReaderScope{local:windows}{Mass near the multiples}%
 Take an optimizer at \(M=M_q\). By~\eqref{eq:remainder} and the bound on \(E(q)\), every
 nonnegative remainder is \(O(q^{-4})\). Divide the integers \(k\) into
@@ -63,6 +64,7 @@ and adjacent intervals give \(S_n(l)=m_j+O_j(1/q)\). In particular
 
 \ReaderScopeEnd%
 \subsection{Locating the centres to within a vanishing error}\label{subsec:centres}
+\ReaderPartOf{thm:osc}
 \ReaderScope{local:centres}{Locating the centres to within a vanishing error}%
 We need a band-limited test that isolates first displacements
 while keeping the Taylor errors summable across all clusters.
@@ -101,6 +103,7 @@ limit superior gives \(b_1\to0\), and then \(b_j\to0\) for every fixed \(j\).
 
 \ReaderScopeEnd%
 \subsection{The variance cost}\label{subsec:variance}
+\ReaderPartOf{thm:osc}
 \ReaderScope{local:variance}{The variance cost}%
 Consider any sequence with \(\{q\}\to\theta\).
 Write \(v=\{jq\}\). Each displacement \(D=k-jq\) satisfies
@@ -116,6 +119,7 @@ This gives \(\liminf q^4E(q)\ge H_1(\theta)\).
 
 \ReaderScopeEnd%
 \subsection{Attaining the variance bounds at rational phases}\label{subsec:rational-phases}
+\ReaderPartOf{thm:osc}
 \ReaderScope{local:rational-phases}{Attaining the variance bounds at rational phases}%
 
 All parameters in this construction refer to the circle problem,
@@ -188,6 +192,7 @@ proves positivity on the whole grid.
 
 \ReaderScopeEnd%
 \subsection{Restoring the prescribed mean}\label{subsec:restore-mean}
+\ReaderPartOf{thm:osc}
 \ReaderScope{local:restore-mean}{Restoring the prescribed mean}%
 The Fourier coefficients of this probability are one on \(p\mathbf Z\),
 \(U_j\) on \(\pm k_j+p\mathbf Z\), and zero elsewhere. For each
@@ -233,7 +238,8 @@ limit. The phases 0 and 1 follow by interpolation between integer contacts, sinc
 gives the stated uniform remainder.
 Since \(s\sim a/q\) and \(H_1\) is zero at integers and positive
 at half-integers, the fourth coefficient cannot exist. This
-proves Theorem~\ref{thm:osc}.
+proves Theorem~\ref{thm:osc}.%
+\proves{thm:osc}\uses{thm:polygon, eq:remainder}%
 
 \begin{corollary}\label{cor:curvature}
 For integers \(N\to\infty\) put \(M=M_N+ax/N^2\). Locally uniformly
@@ -247,7 +253,7 @@ The distributional second derivative of the limit is
  \frac{\pi}{2}\zeta(3)
  \sum_{\substack{r\in\mathbf Z,\ b\ge1\\(r,b)=1}} b^{-3}\delta_{r/b}.
 \]
-\end{corollary}
+\end{corollary}\uses{thm:osc}
 \begin{proof}
 The real parameter at \(M\) is \(N+x+o(1)\) locally uniformly,
 and \(B''(a)=2a/3\). Apply Theorem~\ref{thm:osc} and continuity

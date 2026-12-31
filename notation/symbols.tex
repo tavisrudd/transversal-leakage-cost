@@ -55,7 +55,9 @@
 \ReaderUse{sec:laws}{sec:endpoint}{L}
 \ReaderUse{sec:laws}{sec:endpoint}{H}
 \ReaderUse{sec:laws}{sec:endpoint}{V}
-\ReaderUse{sec:laws}{sec:endpoint}{x}
+\ReaderUse{local:feasibility}{sec:endpoint}{x}
+\ReaderSymbol{local:feasibility}{1+x}{Generating polynomial}{Polynomial in a formal variable}{In $(1+x)^{2d}$ and $(1-x^2)^d$ the letter $x$ is a formal variable, not the input. The middle coefficients of these polynomials are, up to sign, the sum and the difference of the two parity sums of squared binomial coefficients.}{}{subsec:feasibility}
+\ReaderAlias{local:feasibility}{1+x}{1-x^2}
 \ReaderUse{sec:laws}{sec:endpoint}{t}
 \ReaderUse{sec:laws}{sec:endpoint}{p_x}
 \ReaderUse{sec:laws}{sec:endpoint}{P}
@@ -66,7 +68,6 @@
 \ReaderUse{sec:cost}{sec:endpoint}{P}
 \ReaderUse{sec:cost}{sec:endpoint}{N}
 \ReaderUse{sec:cost}{sec:endpoint}{A_d}
-\ReaderUse{sec:circle}{sec:endpoint}{d}
 \ReaderUse{sec:circle}{sec:endpoint}{P}
 \ReaderUse{sec:second}{sec:endpoint}{d}
 \ReaderUse{sec:second}{sec:endpoint}{N}
@@ -447,7 +448,8 @@
 \ReaderSymbol{sec:circle}{\lambda}{Fourier frequency}{Real number}{Frequency tested by the Fourier transform of a charge law on the rescaled grid.}{}{eq:peaklin}
 \ReaderSymbol{sec:circle}{x}{Rescaled charge coordinate}{Real variable}{Integration variable on the rescaled charge grid.}{}{eq:peaklin}
 \ReaderAlias{sec:circle}{x}{x^2}
-\ReaderSymbol{sec:osc}{t}{Rounding argument}{Real number}{Real number whose fractional part determines the rounding variance.}{}{thm:osc}
+\ReaderSymbol{local:rational-phases}{t}{Kernel argument}{Real variable}{Argument of the normalized Fejér kernel $F_b$.}{}{subsec:rational-phases}
+\ReaderUse{local:restore-mean}{local:polygons}{t}
 \ReaderUse{local:round}{local:derivative-contacts}{Q}
 \ReaderUse{local:coarse}{local:dual}{\tau}
 \ReaderUse{local:correct}{local:interpolate}{C}
@@ -486,13 +488,14 @@
 \ReaderUse{local:polygons}{local:interpolate}{i}
 \ReaderUse{local:certified}{local:interpolate}{i}
 \ReaderUse{local:tail-shape}{local:interpolate}{i}
+\ReaderUse{local:rational-phases}{local:interpolate}{i}
 \ReaderUse{local:windows}{local:interpolate}{e}
 \ReaderUse{local:centres}{local:interpolate}{e}
 \ReaderUse{local:polygons}{local:interpolate}{e}
 \ReaderUse{local:certified}{local:interpolate}{e}
 \ReaderUse{local:rational-phases}{local:interpolate}{e}
 \ReaderUse{sec:circle}{local:interpolate}{e}
-\ReaderUse{sec:endpoint}{local:interpolate}{e}
+\ReaderSymbol{sec:endpoint}{e}{Natural exponential base}{Real constant}{Base of the exponential in the evolution operator $e^{-itH}$ and in the phase $e^{i\phi}$.}{}{sec:endpoint}
 \ReaderUse{local:round}{local:derivative-contacts}{\lambda_j}
 \ReaderUse{local:round}{local:derivative-contacts}{j}
 \ReaderUse{local:round}{local:derivative-contacts}{x}
@@ -506,7 +509,16 @@
 \ReaderUse{sec:circle}{sec:endpoint}{t}
 \ReaderUse{local:centres}{local:windows}{k}
 \ReaderUse{local:variance}{local:windows}{k}
-\ReaderUse{sec:endpoint}{local:interpolate}{i}
+\ReaderSymbol{sec:endpoint}{i}{Imaginary unit}{Complex constant}{The number with $i^2=-1$ in the evolution operator $e^{-itH}$ and in the phase $e^{i\phi}$.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{\sum_i}{Sum over sites}{Summation}{The index $i$ runs over the physical sites.}{}{sec:endpoint}
+\ReaderSymbol{sec:endpoint}{d\rho}{Integration against the circle measure}{Integration element}{Integration over $\mathbb R/\pi\mathbb Z$ against $\rho$.}{}{eq:circle}
+\ReaderUse{sec:circle}{sec:endpoint}{d\rho}
+\ReaderSymbol{sec:circle}{d\mu_b}{Integration against a charge law}{Integration element}{Integration over the rescaled charges against the law $\mu_b$.}{}{eq:peaklin}
+\ReaderSymbol{sec:circle}{d\mu'_b}{Integration against a tail law}{Integration element}{Integration over the rescaled charges against the tail $\mu'_b$.}{}{eq:peaklin}
+\ReaderSymbol{sec:circle}{dy}{Differential in y}{Integration element}{Lebesgue measure in the variable $y$.}{}{sec:circle}
+\ReaderSymbol{sec:circle}{dt}{Differential in t}{Integration element}{Lebesgue measure in the Fourier variable $t$.}{}{sec:circle}
+\ReaderSymbol{local:tail-shape}{d\nu}{Integration against the signed tail limit}{Integration element}{Integration over the real line against $\nu=\nu_0-\nu_1$.}{}{lem:tails}
+\ReaderSymbol{local:coarse}{d}{Adjusted distance parameter}{Odd integer}{The least odd integer at least the required distance, with $r=d-1=2k$. The laws built with it still satisfy the original constraints.}{}{subsec:coarse}
 \ReaderUse{local:middle}{local:large-atoms}{\alpha}
 \ReaderUse{local:coarse}{local:interpolate}{e}
 \ReaderUse{local:certified}{sec:endpoint}{k}

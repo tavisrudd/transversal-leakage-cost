@@ -20,7 +20,7 @@ the possible compressed evolutions \(V^*e^{-itH}V\) are exactly
 Every compatible pair can be realized on
 \(N+O(d\log(\mathrm e N/d))\) qubits with only \(N\) active,
 at distance exactly \(d\).
-\end{theorem}
+\end{theorem}\ReaderCites{flags}
 
 \begin{proof}
 The two logical basis states have opposite endpoint phases. The
@@ -161,7 +161,7 @@ For \(d=2,3\) and \(N\ge d\), put
             M=2^{d-1}\left\lfloor\frac{N+1}{2^{d-1}}\right\rfloor.
 \]
 Then \(A_d(L)=2(M-1)/M^2\).
-\end{proposition}\ReaderPlate{1}
+\end{proposition}\ReaderPlate{1}\uses{thm:laws}
 \begin{proof}
 At distance two with even \(N\), put odd mass one at \(1\), and even masses
 \(1-1/M,1/M\) at \(0,M\). For odd \(N\), put
@@ -218,7 +218,7 @@ and monotonicity of the second otherwise.
 At distance three every minimizing pair is the reflected pair in the
 proof of Proposition~\ref{prop:small}, up to translation and exchange
 of sectors.
-\end{corollary}
+\end{corollary}\uses{prop:small}
 \begin{proof}
 Equality forces \(e=1/M\) and \(j-i=1\), since the linear test is
 strict for gaps of at least three. If \(W\le M-1\), equality in
@@ -261,7 +261,7 @@ agrees with the leading term in Theorem~\ref{thm:mean}.
 \begin{proposition}\label{prop:edges}
 At every feasible budget there is a mean optimizer on at most \(d+2\)
 charges. The minimum is algebraic of degree at most two.
-\end{proposition}
+\end{proposition}\uses{thm:laws}
 \begin{proof}
 Let \(z_j\) denote the probability on charge \(j\) in its own sector.
 The constraints are nonnegativity, the \(d\) signed moment equations
